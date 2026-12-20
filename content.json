@@ -1,1005 +1,2999 @@
 {
   "site": {
-    "title": "Example design review",
-    "brand": "Team · Design review",
-    "description": "Example gallery built from presentation-gallery-template.",
+    "title": "CRM people, organizations and relationships: v1 architecture proposal",
+    "brand": "Enterprise · Proposal",
+    "description": "Target data model for people, organizations, relationships and sales in Enterprise, built on the four decisions locked on Dec 20, 2026, with permissions, operating rules and a migration plan from dev.",
     "toc": true,
-    "toc_title": "Contents",
+    "toc_title": "Sections",
     "theme": {
       "mode": "light",
       "accent": "#1f4fff"
     },
-    "nav": [
-      {
-        "label": "Contents",
-        "href": "#toc"
-      },
-      {
-        "label": "Numbers",
-        "href": "#numbers"
-      },
-      {
-        "label": "Charts",
-        "href": "#charts"
-      },
-      {
-        "label": "Options",
-        "href": "#options"
-      },
-      {
-        "label": "FAQ",
-        "href": "#faq"
-      }
-    ],
     "footer": {
-      "left": "Draft for discussion. Not indexed by search engines. All figures on this page are example data.",
-      "right": "Edit content.json to change everything on this page."
+      "left": "Enterprise CRM people architecture",
+      "right": "Proposal · Dec 2026"
     }
   },
   "sections": [
     {
       "type": "intro",
-      "id": "intro",
-      "eyebrow": "Design review · Example",
-      "title": "Four directions for the new homepage",
-      "text": "Each option below links to its own page. Name what you like by number, such as **the hero from 02 and the pricing from 04**. This demo shows every section type the template supports.",
+      "title": "CRM people, organizations and relationships: v1 architecture proposal",
+      "text": "Target data model for people, organizations, relationships and sales in Enterprise, built on the four decisions locked on Dec 20, 2026, with permissions, operating rules and a migration plan from dev.",
       "notes": [
         {
-          "title": "How to use",
-          "text": "Edit `content.json`, drop images in `assets/`, push. The site rebuilds on its own."
+          "title": "Scope",
+          "text": "19 v1 collections: 13 record collections and 6 catalogs"
         },
         {
-          "title": "Content",
-          "text": "Every block on this page comes from one JSON file."
+          "title": "Convention",
+          "text": "Hydrogen: `_id` is an `ObjectId`, `key` is a unique string slug"
         },
         {
-          "title": "Private by default",
-          "text": "Pages carry noindex and robots.txt blocks crawlers, but anyone with the link can open it."
-        }
-      ]
-    },
-    {
-      "type": "callout",
-      "id": "about",
-      "tone": "info",
-      "lead": "About the numbers:",
-      "compact": true,
-      "eyebrow": "Note",
-      "toc": false,
-      "text": "Every figure, date and vendor on this page is **example data** invented for the demo. Swap in your own."
-    },
-    {
-      "type": "highlights",
-      "id": "start",
-      "eyebrow": "Start here",
-      "nav": "Start here",
-      "title": "Two worth discussing first",
-      "items": [
-        {
-          "ref": "01",
-          "title": "Option A",
-          "text": "The safest base: thin rules, line-art graphics, blue accent.",
-          "href": "#item-01"
+          "title": "Status",
+          "text": "Proposal · decisions locked Dec 20, 2026"
         },
         {
-          "ref": "03",
-          "title": "Option C",
-          "text": "Dark and premium. Tests a moodier brand.",
-          "href": "#item-03"
-        }
-      ]
-    },
-    {
-      "type": "metrics",
-      "id": "numbers",
-      "eyebrow": "Key numbers",
-      "title": "Headline numbers",
-      "text": "Example data: four KPI cards. Tone colors a value.",
-      "items": [
-        {
-          "label": "Options reviewed",
-          "value": "4",
-          "detail": "Two light, one dark, one mixed"
-        },
-        {
-          "label": "Page weight",
-          "value": "212 KB",
-          "detail": "Down from 1.4 MB on the current site",
-          "tone": "success"
-        },
-        {
-          "label": "Open questions",
-          "value": "6",
-          "detail": "Three need a decision this week",
-          "tone": "warning"
-        },
-        {
-          "label": "Est. build time",
-          "value": "3 wk",
-          "detail": "For the chosen direction"
-        }
-      ]
-    },
-    {
-      "type": "callout",
-      "id": "callouts",
-      "eyebrow": "Callouts",
-      "title": "Callouts and alerts",
-      "text": "Four tones: info, success, warning and danger. Use `lead` for the bold opening phrase.",
-      "tone": "success",
-      "lead": "Success:",
-      "toc": true
-    },
-    {
-      "type": "table",
-      "id": "vendors",
-      "eyebrow": "Data table",
-      "nav": "Table",
-      "title": "Sortable and filterable table",
-      "text": "Example data. Click a column header to sort. Type to filter rows. Use the dropdown to filter by region. Cells can be links, pills or plain text.",
-      "columns": [
-        "Vendor",
-        "Region",
-        {
-          "label": "Monthly price",
-          "align": "end"
-        },
-        {
-          "label": "Uptime",
-          "align": "end"
-        },
-        "Status",
-        "Notes"
-      ],
-      "align": [
-        "start",
-        "start",
-        "end",
-        "end",
-        "start",
-        "start"
-      ],
-      "filter": true,
-      "filters": [
-        "Region"
-      ],
-      "emphasis": [],
-      "rows": [
-        [
-          {
-            "text": "Northwind Hosting",
-            "href": "https://example.com/northwind"
-          },
-          "US East",
-          "$429",
-          "99.99%",
-          {
-            "text": "Recommended",
-            "tone": "success"
-          },
-          "Setup fee waived"
-        ],
-        [
-          "Contoso Rack",
-          "US East",
-          "$499",
-          "99.95%",
-          {
-            "text": "Shortlist",
-            "tone": "info"
-          },
-          "3-year term"
-        ],
-        [
-          "Fabrikam Colo",
-          "US West",
-          "$454",
-          "99.90%",
-          {
-            "text": "Shortlist",
-            "tone": "info"
-          },
-          "1-year term"
-        ],
-        [
-          "Globex Data",
-          "EU",
-          "$610",
-          "99.99%",
-          {
-            "text": "Check power",
-            "tone": "warning"
-          },
-          "Voltage not stated"
-        ],
-        [
-          "Initech Cloud",
-          "EU",
-          "$388",
-          "99.50%",
-          {
-            "text": "Rejected",
-            "tone": "danger"
-          },
-          "Uptime below target"
-        ],
-        [
-          "Umbrella Racks",
-          "US West",
-          "$1,009",
-          "99.99%",
-          {
-            "text": "Too large",
-            "tone": "warning"
-          },
-          "Full rack only"
-        ]
-      ],
-      "caption": "Numeric columns sort as numbers; the $ and % signs are ignored."
-    },
-    {
-      "type": "grid",
-      "id": "charts",
-      "eyebrow": "Charts",
-      "nav": "Charts",
-      "title": "Bar and donut charts",
-      "text": "Example data. Charts are drawn at build time as plain SVG or CSS. No libraries.",
-      "columns": 2,
-      "sections": [
-        {
-          "type": "chart",
-          "kind": "bar",
-          "title": "Average monthly savings",
-          "data": [
-            {
-              "label": "Option A",
-              "value": 38,
-              "display": "$38"
-            },
-            {
-              "label": "Option B",
-              "value": 24,
-              "display": "$24"
-            },
-            {
-              "label": "Option C",
-              "value": 51,
-              "display": "$51"
-            },
-            {
-              "label": "Option D",
-              "value": -6,
-              "display": "-$6"
-            }
-          ],
-          "emphasis": 2,
-          "caption": "kind: bar. emphasis highlights one row."
-        },
-        {
-          "type": "chart",
-          "kind": "donut",
-          "title": "Where the budget goes",
-          "data": [
-            {
-              "label": "Design",
-              "value": 42000
-            },
-            {
-              "label": "Engineering",
-              "value": 88000
-            },
-            {
-              "label": "Content",
-              "value": 18000
-            },
-            {
-              "label": "Hosting",
-              "value": 9000
-            }
-          ],
-          "prefix": "$",
-          "center": "$157k",
-          "caption": "kind: donut (pie)."
-        }
-      ]
-    },
-    {
-      "type": "grid",
-      "id": "charts2",
-      "eyebrow": "Charts",
-      "title": "Column, line and area charts",
-      "text": "Example data.",
-      "columns": 2,
-      "sections": [
-        {
-          "type": "chart",
-          "kind": "column",
-          "title": "Signups per week",
-          "data": [
-            {
-              "label": "W1",
-              "value": 120
-            },
-            {
-              "label": "W2",
-              "value": 180
-            },
-            {
-              "label": "W3",
-              "value": 150
-            },
-            {
-              "label": "W4",
-              "value": 260
-            },
-            {
-              "label": "W5",
-              "value": 310
-            },
-            {
-              "label": "W6",
-              "value": 280
-            }
-          ],
-          "emphasis": 4,
-          "caption": "kind: column."
-        },
-        {
-          "type": "chart",
-          "kind": "line",
-          "title": "Page speed score by option",
-          "x": [
-            "Jan",
-            "Feb",
-            "Mar",
-            "Apr",
-            "May",
-            "Jun"
-          ],
-          "series": [
-            {
-              "name": "Option A",
-              "values": [
-                62,
-                68,
-                74,
-                81,
-                84,
-                90
-              ]
-            },
-            {
-              "name": "Option C",
-              "values": [
-                55,
-                59,
-                70,
-                72,
-                79,
-                86
-              ]
-            }
-          ],
-          "caption": "kind: line, two series."
-        },
-        {
-          "type": "chart",
-          "kind": "area",
-          "title": "Cumulative page views (thousands)",
-          "x": [
-            "Mon",
-            "Tue",
-            "Wed",
-            "Thu",
-            "Fri",
-            "Sat",
-            "Sun"
-          ],
-          "series": [
-            {
-              "name": "Views",
-              "values": [
-                12,
-                31,
-                55,
-                70,
-                98,
-                112,
-                130
-              ]
-            }
-          ],
-          "suffix": "k",
-          "caption": "kind: area."
-        },
-        {
-          "type": "chart",
-          "kind": "column",
-          "title": "Grouped columns",
-          "x": [
-            "Q1",
-            "Q2",
-            "Q3",
-            "Q4"
-          ],
-          "series": [
-            {
-              "name": "2025",
-              "values": [
-                40,
-                55,
-                48,
-                70
-              ]
-            },
-            {
-              "name": "2026",
-              "values": [
-                52,
-                63,
-                71,
-                90
-              ]
-            }
-          ],
-          "caption": "kind: column with several series."
-        }
-      ]
-    },
-    {
-      "type": "matrix",
-      "id": "compare",
-      "eyebrow": "Comparison",
-      "nav": "Comparison",
-      "title": "Which elements each option uses",
-      "text": "Text cells show a value; true shows a dot, false shows a dash.",
-      "item_label": "Option",
-      "columns": [
-        "Mode",
-        "Hero",
-        "Ruled lines",
-        "Isometric art",
-        "Pricing table"
-      ],
-      "rows": [
-        {
-          "number": "01",
-          "item": "Option A",
-          "href": "#item-01",
-          "values": [
-            "Light",
-            "Question headline",
-            true,
-            true,
-            false
-          ]
-        },
-        {
-          "number": "02",
-          "item": "Option B",
-          "href": "#item-02",
-          "values": [
-            "Light",
-            "Full-bleed scene",
-            true,
-            true,
-            true
-          ]
-        },
-        {
-          "number": "03",
-          "item": "Option C",
-          "href": "#item-03",
-          "values": [
-            "Dark",
-            "Centered product UI",
-            true,
-            false,
-            true
-          ]
-        },
-        {
-          "number": "04",
-          "item": "Option D",
-          "href": "#item-04",
-          "values": [
-            "Light",
-            "Split",
-            false,
-            true,
-            false
-          ]
-        }
-      ]
-    },
-    {
-      "type": "cards",
-      "id": "options",
-      "eyebrow": "All options",
-      "nav": "All options",
-      "title": "The four options",
-      "columns": 2,
-      "ratio": "16/10",
-      "cta": "Open",
-      "items": [
-        {
-          "number": "01",
-          "name": "Option A",
-          "note": "Closest to the reference site. Hairline rails and a line-art stack.",
-          "image": "assets/example/option-a.svg",
-          "href": "assets/example/option-a.svg",
-          "accent": "#1f4fff",
-          "tags": [
-            "Light",
-            "Rails",
-            "Line art"
-          ],
-          "links": [
-            {
-              "label": "Live demo",
-              "href": "assets/example/live-demo.html"
-            }
-          ]
-        },
-        {
-          "number": "02",
-          "name": "Option B",
-          "note": "Bold black rules with one orange signal color.",
-          "image": "assets/example/option-b.svg",
-          "href": "assets/example/option-b.svg",
-          "accent": "#ff4f12",
-          "tags": [
-            "Light",
-            "Heavy rules",
-            "Blocks"
-          ]
-        },
-        {
-          "number": "03",
-          "name": "Option C",
-          "note": "Dark, premium, product UI as the hero.",
-          "image": "assets/example/option-c.svg",
-          "href": "assets/example/option-c.svg",
-          "accent": "#0b0d12",
-          "tags": [
-            "Dark",
-            "Glass"
-          ],
-          "links": [
-            {
-              "label": "Mobile view",
-              "href": "assets/example/option-c.svg"
-            }
-          ]
-        },
-        {
-          "number": "04",
-          "name": "Option D",
-          "note": "Tells the product story with a flow graphic.",
-          "image": "assets/example/option-d.svg",
-          "href": "assets/example/option-d.svg",
-          "accent": "#00a35c",
-          "tags": [
-            "Light",
-            "Flow"
-          ]
-        }
-      ]
-    },
-    {
-      "type": "grid",
-      "id": "details",
-      "eyebrow": "Details",
-      "nav": false,
-      "title": "Properties and status rows",
-      "text": "Example data.",
-      "columns": 2,
-      "sections": [
-        {
-          "type": "properties",
-          "title": "Option A at a glance",
-          "items": [
-            {
-              "label": "Mode",
-              "value": "Light"
-            },
-            {
-              "label": "Accent",
-              "value": "#1f4fff"
-            },
-            {
-              "label": "Status",
-              "value": "Recommended",
-              "tone": "success"
-            },
-            {
-              "label": "Owner",
-              "value": "Design team"
-            },
-            {
-              "label": "Risk",
-              "value": "Low",
-              "tone": "info"
-            },
-            {
-              "label": "Next review",
-              "value": "Dec 20"
-            }
-          ],
-          "columns": 1
-        },
-        {
-          "type": "rows",
-          "title": "Review checklist status",
-          "items": [
-            {
-              "title": "Brand colors",
-              "meta": "Dec 14",
-              "status": {
-                "label": "Done",
-                "tone": "success"
-              }
-            },
-            {
-              "title": "Mobile layout",
-              "meta": "Dec 15",
-              "detail": "Hero wraps at 360 px",
-              "status": {
-                "label": "In review",
-                "tone": "warning"
-              }
-            },
-            {
-              "title": "Pricing table",
-              "meta": "Dec 18",
-              "status": {
-                "label": "Blocked",
-                "tone": "danger"
-              }
-            },
-            {
-              "title": "Legal copy",
-              "meta": "Dec 19",
-              "status": {
-                "label": "Queued",
-                "tone": "info"
-              }
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "type": "timeline",
-      "id": "timeline",
-      "eyebrow": "Timeline",
-      "nav": false,
-      "title": "Plan and milestones",
-      "text": "Example data. Bars take ISO dates; an item with only a start date becomes a milestone. `today` draws the dashed marker.",
-      "today": "2026-12-16",
-      "items": [
-        {
-          "label": "Discovery",
-          "start": "2026-12-01",
-          "end": "2026-12-12",
-          "tone": "success",
-          "detail": "Interviews"
-        },
-        {
-          "label": "Concept round",
-          "start": "2026-12-08",
-          "end": "2026-12-19",
-          "tone": "accent"
-        },
-        {
-          "label": "Review with team",
-          "start": "2026-12-20",
-          "tone": "warning"
-        },
-        {
-          "label": "Build",
-          "start": "2026-12-22",
-          "end": "2027-01-23",
-          "tone": "accent"
-        },
-        {
-          "label": "Launch",
-          "start": "2027-01-26",
-          "tone": "danger"
-        }
-      ]
-    },
-    {
-      "type": "diagram",
-      "id": "flow",
-      "eyebrow": "Diagram",
-      "nav": false,
-      "title": "How a change reaches the site",
-      "text": "Example data. Nodes lay out automatically from the edges; `direction` is horizontal or vertical. Node kinds: default, terminal, decision, person, accent.",
-      "direction": "horizontal",
-      "nodes": [
-        {
-          "id": "edit",
-          "label": "Edit content.json",
-          "detail": "Add images to assets/",
-          "kind": "terminal"
-        },
-        {
-          "id": "push",
-          "label": "Push to main",
-          "detail": "git push"
-        },
-        {
-          "id": "ok",
-          "label": "Build passes?",
-          "detail": "python3 build.py",
-          "kind": "decision"
-        },
-        {
-          "id": "fix",
-          "label": "Fix the error",
-          "detail": "Message names the section",
-          "kind": "person"
-        },
-        {
-          "id": "live",
-          "label": "Live on Pages",
-          "detail": "github.io link to share",
-          "kind": "accent"
-        }
-      ],
-      "edges": [
-        {
-          "from": "edit",
-          "to": "push"
-        },
-        {
-          "from": "push",
-          "to": "ok"
-        },
-        {
-          "from": "ok",
-          "to": "live",
-          "label": "yes"
-        },
-        {
-          "from": "ok",
-          "to": "fix",
-          "label": "no"
-        }
-      ]
-    },
-    {
-      "type": "steps",
-      "id": "steps",
-      "eyebrow": "Steps",
-      "nav": false,
-      "title": "Numbered steps",
-      "text": "Steps take a title and optional detail.",
-      "items": [
-        {
-          "title": "Create a repo from the template",
-          "detail": "Use **Use this template**, public visibility."
-        },
-        {
-          "title": "Edit content.json",
-          "detail": "Start by deleting the sections you don't need."
-        },
-        {
-          "title": "Add your images to assets/",
-          "detail": "Reference them as `assets/your-file.png`."
-        },
-        {
-          "title": "Push and share the link"
-        }
-      ]
-    },
-    {
-      "type": "grid",
-      "id": "lists",
-      "eyebrow": "Lists",
-      "nav": false,
-      "title": "Bullet, numbered and checklist",
-      "columns": 3,
-      "sections": [
-        {
-          "type": "list",
-          "style": "bullet",
-          "title": "Bullets",
-          "items": [
-            "Hero copy is final",
-            "Prices come from the live site",
-            "Logos are placeholders"
-          ]
-        },
-        {
-          "type": "list",
-          "style": "number",
-          "title": "Numbered",
-          "items": [
-            "Pick a hero",
-            "Pick a line style",
-            "Pick a palette"
-          ]
-        },
-        {
-          "type": "list",
-          "style": "check",
-          "title": "Checklist (clickable)",
-          "items": [
-            {
-              "text": "Brand colors approved",
-              "done": true
-            },
-            {
-              "text": "Mobile layout checked",
-              "done": true
-            },
-            {
-              "text": "Legal copy reviewed",
-              "done": false
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "type": "proscons",
-      "id": "proscons",
-      "eyebrow": "Pros and cons",
-      "nav": false,
-      "title": "Option C: dark and premium",
-      "pros_heading": "For",
-      "cons_heading": "Against",
-      "pros": [
-        "Feels like a developer product",
-        "Product UI stands out on black",
-        "Fewer competing accent colors"
-      ],
-      "cons": [
-        "Harder to print",
-        "Needs new brand photography",
-        "Lower contrast for long text if rushed"
-      ]
-    },
-    {
-      "type": "code",
-      "id": "code",
-      "eyebrow": "Code",
-      "nav": false,
-      "title": "Code block with copy button",
-      "filename": "content.json",
-      "language": "json",
-      "code": "{\n  \"type\": \"metrics\",\n  \"items\": [\n    { \"label\": \"Open questions\", \"value\": \"6\", \"tone\": \"warning\" }\n  ]\n}",
-      "caption": "Any text works: shell commands, SQL, config, logs."
-    },
-    {
-      "type": "media",
-      "id": "media",
-      "eyebrow": "Media",
-      "nav": false,
-      "title": "Image and video gallery",
-      "text": "One image, or `items` for a gallery. Video files (.mp4, .webm) get playback controls.",
-      "columns": 3,
-      "ratio": "16/10",
-      "items": [
-        {
-          "src": "assets/example/option-a.svg",
-          "alt": "Option A placeholder",
-          "caption": "Option A hero",
-          "href": "assets/example/option-a.svg"
-        },
-        {
-          "src": "assets/example/option-b.svg",
-          "alt": "Option B placeholder",
-          "caption": "Option B hero"
-        },
-        {
-          "src": "assets/example/clip.mp4",
-          "caption": "Example video clip",
-          "type": "video"
-        }
-      ]
-    },
-    {
-      "type": "embed",
-      "id": "live",
-      "eyebrow": "Live HTML",
-      "nav": "Live",
-      "title": "An embedded live page",
-      "text": "Point src at any HTML file in assets/ or any public URL that allows embedding.",
-      "src": "assets/example/live-demo.html",
-      "height": 420,
-      "caption": "assets/example/live-demo.html"
-    },
-    {
-      "type": "accordion",
-      "id": "faq",
-      "eyebrow": "FAQ",
-      "nav": "FAQ",
-      "title": "Questions and answers",
-      "items": [
-        {
-          "q": "Can anyone with the link open this?",
-          "a": "Yes. There is no login. Pages carry noindex and `robots.txt` blocks crawlers, but the link is not secret.",
-          "open": true
-        },
-        {
-          "q": "Why must the repo be public?",
-          "a": "GitHub Pages only works on public repositories on the current plan."
-        },
-        {
-          "q": "Can I add my own section type?",
-          "a": [
-            "Add a function to `build.py` and register it in `RENDER`.",
-            "It must return an HTML string."
-          ]
-        }
-      ]
-    },
-    {
-      "type": "links",
-      "id": "links",
-      "eyebrow": "Links",
-      "nav": false,
-      "title": "Link cards",
-      "columns": 3,
-      "items": [
-        {
-          "title": "Design brief (example)",
-          "site": "Notion",
-          "date": "Dec 4, 2026",
-          "href": "https://example.com/brief"
-        },
-        {
-          "title": "Reference site",
-          "site": "example.com",
-          "note": "Hairline rules and mono labels.",
-          "href": "https://example.com/reference"
-        },
-        {
-          "title": "Analytics export",
-          "site": "Sheets",
-          "date": "Dec 10, 2026",
-          "href": "https://example.com/export"
-        }
-      ]
-    },
-    {
-      "type": "links",
-      "id": "sources",
-      "eyebrow": "Sources",
-      "nav": false,
-      "title": "Sources and footnotes",
-      "style": "list",
-      "items": [
-        {
-          "title": "Vendor pricing page, Northwind (example)",
-          "site": "example.com",
-          "date": "retrieved Dec 14, 2026",
-          "href": "https://example.com/northwind"
-        },
-        {
-          "title": "Uptime report Q3 (example)",
-          "site": "example.com",
-          "date": "retrieved Dec 14, 2026",
-          "href": "https://example.com/uptime"
+          "title": "Migration base",
+          "text": "thefuturebegins/enterprise `dev` at `1841dcfb`"
         }
       ]
     },
     {
       "type": "text",
-      "id": "next",
-      "eyebrow": "Next steps",
-      "nav": false,
-      "title": "What happens next",
+      "id": "summary",
+      "eyebrow": "Summary",
+      "title": "Executive summary and locked decisions",
       "paragraphs": [
-        "Reply in the thread with the numbers you like. We will combine them into one direction for the next round."
+        "One person record per person, shown as Contacts, with first-class contact points. People connect to organizations through dated many-to-many affiliations, and deals carry their own participants and roles. Leads become optional qualification work fed by an inquiry log, and merges, source IDs and stage history are kept so nothing is lost."
+      ]
+    },
+    {
+      "toc": false,
+      "nav": false,
+      "type": "table",
+      "columns": [
+        "Decision",
+        "Locked choice"
       ],
+      "rows": [
+        [
+          "1 · Contacts",
+          "All people are Contacts. The schema collection is `people`; the UI label is Contacts. Customers, Active leads, Unaffiliated and Raw inbound are filtered views."
+        ],
+        [
+          "2 · Contact points",
+          "`contactPoints` are first-class from day one, with channel, value, normalized value, label, primary and shared-inbox flags, validity dates, deliverability and per-endpoint consent. `people` caches `primaryEmail` and `primaryPhone`."
+        ],
+        [
+          "3 · Collections and permissions",
+          "All v1 collections ship, including `personRelationships` and DB-defined `relationshipTypes`. `organizationTypes`, `relationshipTypes` and `dealParticipantRoles` are system-seeded and read-only. `leadStatuses`, `leadSources` and `opportunityStages` are admin-editable, read-only for reps."
+        ],
+        [
+          "4 · Lead creation",
+          "`inquiries` logs every inbound event. One active lead per qualification motion (person or organization + product/motion). Repeat inquiries attach to the open lead. Direct deals and self-service checkout bypass leads."
+        ]
+      ]
+    },
+    {
+      "toc": false,
+      "nav": false,
+      "type": "text",
+      "title": "Conventions and non-goals",
       "bullets": [
-        "Pick a hero",
-        "Pick a line style",
-        "Flag anything that feels off-brand"
+        "Hydrogen convention: `_id` is a MongoDB `ObjectId`, `key` is a unique string slug, and every link or parent reference stores an `ObjectId`.",
+        "Every type catalog is a seeded Mongo collection; no hardcoded enums in code.",
+        "Dated affiliations, a deterministic current primary affiliation, and cached `primaryOrgId` and `primaryTitle` on `people`.",
+        "`dealParticipants` link deals and people with a role, a primary flag and the affiliation as it stood at the time.",
+        "Reversible merges through `mergeRecords`, and `sourceIdMappings` per integration, object type and external ID.",
+        "Append-only `stageTransitions`; customer status is derived per account, product and period.",
+        "Centralized authorization checks both ends of a link, link records, counts, search, exports and AI reads.",
+        "Bitemporal fields (`effectiveAt`, `recordedAt`) only on affiliations, merges and stage transitions.",
+        "Out of scope: the superseded generic polymorphic Relationship table with `roleIds[]`, and the commerce, giving, entitlements and credit-ledger expansion."
+      ]
+    },
+    {
+      "type": "diagram",
+      "id": "map",
+      "eyebrow": "Architecture",
+      "title": "System architecture and entity map",
+      "text": "Solid arrows are record references. Dashed arrows are catalog lookups or cached projections; in this rendering, dashed links are marked *(dashed)* on the arrow label.",
+      "direction": "horizontal",
+      "nodes": [
+        {
+          "id": "cp",
+          "label": "`contactPoints`",
+          "detail": "Directory · endpoints, consent"
+        },
+        {
+          "id": "people",
+          "label": "people (Contacts)",
+          "detail": "Directory · cached primary fields",
+          "kind": "person"
+        },
+        {
+          "id": "orgs",
+          "label": "`organizations`",
+          "detail": "Directory · companies, churches, schools"
+        },
+        {
+          "id": "poa",
+          "label": "`personOrganizationAffiliations`",
+          "detail": "Relationships · dated, many-to-many"
+        },
+        {
+          "id": "pr",
+          "label": "`personRelationships`",
+          "detail": "Relationships · person to person"
+        },
+        {
+          "id": "orr",
+          "label": "`organizationRelationships`",
+          "detail": "Relationships · org to org"
+        },
+        {
+          "id": "inq",
+          "label": "`inquiries`",
+          "detail": "Sales · every inbound event"
+        },
+        {
+          "id": "leads",
+          "label": "`leads`",
+          "detail": "Sales · optional qualification"
+        },
+        {
+          "id": "opps",
+          "label": "`opportunities`",
+          "detail": "Sales · one buying decision"
+        },
+        {
+          "id": "dp",
+          "label": "`dealParticipants`",
+          "detail": "Sales · role + affiliation snapshot"
+        },
+        {
+          "id": "st",
+          "label": "`stageTransitions`",
+          "detail": "Sales · append-only history"
+        },
+        {
+          "id": "sim",
+          "label": "`sourceIdMappings`",
+          "detail": "Identity · external IDs"
+        },
+        {
+          "id": "mr",
+          "label": "`mergeRecords`",
+          "detail": "Identity · merge and undo"
+        },
+        {
+          "id": "ot",
+          "label": "`organizationTypes`",
+          "detail": "Catalog · read-only"
+        },
+        {
+          "id": "rt",
+          "label": "`relationshipTypes`",
+          "detail": "Catalog · read-only"
+        },
+        {
+          "id": "dpr",
+          "label": "`dealParticipantRoles`",
+          "detail": "Catalog · read-only"
+        },
+        {
+          "id": "ls",
+          "label": "leadStatuses / leadSources",
+          "detail": "Catalog · admin-editable"
+        },
+        {
+          "id": "os",
+          "label": "`opportunityStages`",
+          "detail": "Catalog · admin-editable"
+        }
+      ],
+      "edges": [
+        {
+          "from": "cp",
+          "to": "people",
+          "label": "`ownerId`"
+        },
+        {
+          "from": "cp",
+          "to": "people",
+          "label": "`primaryEmail / primaryPhone` *(dashed)*"
+        },
+        {
+          "from": "poa",
+          "to": "people",
+          "label": "`personId`"
+        },
+        {
+          "from": "poa",
+          "to": "orgs",
+          "label": "`organizationId`"
+        },
+        {
+          "from": "poa",
+          "to": "people",
+          "label": "`primaryOrgId / primaryTitle` *(dashed)*"
+        },
+        {
+          "from": "pr",
+          "to": "people",
+          "label": "`source / target`"
+        },
+        {
+          "from": "orr",
+          "to": "orgs",
+          "label": "`source / target`"
+        },
+        {
+          "from": "inq",
+          "to": "people",
+          "label": "`personId`"
+        },
+        {
+          "from": "inq",
+          "to": "leads",
+          "label": "`opens or attaches`"
+        },
+        {
+          "from": "leads",
+          "to": "people",
+          "label": "`personId`"
+        },
+        {
+          "from": "leads",
+          "to": "opps",
+          "label": "`qualifies into (optional)`"
+        },
+        {
+          "from": "dp",
+          "to": "opps",
+          "label": "`opportunityId`"
+        },
+        {
+          "from": "dp",
+          "to": "people",
+          "label": "`personId`"
+        },
+        {
+          "from": "dp",
+          "to": "poa",
+          "label": "`affiliation snapshot`"
+        },
+        {
+          "from": "st",
+          "to": "leads",
+          "label": "`subjectId`"
+        },
+        {
+          "from": "st",
+          "to": "opps",
+          "label": "`subjectId`"
+        },
+        {
+          "from": "sim",
+          "to": "people",
+          "label": "`recordId`"
+        },
+        {
+          "from": "mr",
+          "to": "people",
+          "label": "`survivor / merged`"
+        },
+        {
+          "from": "orgs",
+          "to": "ot",
+          "label": "`organizationTypeId` *(dashed)*"
+        },
+        {
+          "from": "poa",
+          "to": "rt",
+          "label": "`relationshipTypeId` *(dashed)*"
+        },
+        {
+          "from": "dp",
+          "to": "dpr",
+          "label": "`roleId` *(dashed)*"
+        },
+        {
+          "from": "leads",
+          "to": "ls",
+          "label": "`status / source` *(dashed)*"
+        },
+        {
+          "from": "opps",
+          "to": "os",
+          "label": "`stage` *(dashed)*"
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "matrix",
+      "eyebrow": "Collections",
+      "title": "V1 collections and permissions",
+      "text": "The locked decision says 18 collections; the collections it names add up to 19, and all 19 are listed here.",
+      "filter": true,
+      "filters": [
+        "Group"
+      ],
+      "columns": [
+        "Collection",
+        "Group",
+        "Purpose",
+        "Admin",
+        "Account rep",
+        "V1 lock"
+      ],
+      "rows": [
+        [
+          "`people`",
+          "Directory",
+          "One record per person; shown as Contacts in the UI",
+          "Full CRUD + merge",
+          "Create, edit permitted fields; no hard delete",
+          "—"
+        ],
+        [
+          "`contactPoints`",
+          "Directory",
+          "Emails, phones and other endpoints with validity and consent",
+          "Full CRUD",
+          "Create, edit, set primary; consent and suppression system-enforced",
+          "—"
+        ],
+        [
+          "`organizations`",
+          "Directory",
+          "Companies, churches, schools, agencies and other groups",
+          "Full CRUD + merge",
+          "Create, edit permitted fields; no hard delete",
+          "—"
+        ],
+        [
+          "`organizationTypes`",
+          "Catalog",
+          "Organization classification",
+          "Read-only",
+          "Read-only",
+          "System-seeded, read-only"
+        ],
+        [
+          "`personOrganizationAffiliations`",
+          "Relationships",
+          "Dated person-to-organization ties (employment, membership, volunteering)",
+          "Full CRUD",
+          "Create, edit, end-date (endedAt)",
+          "—"
+        ],
+        [
+          "`organizationRelationships`",
+          "Relationships",
+          "Dated organization-to-organization ties (parent, network, partner)",
+          "Full CRUD",
+          "Create, edit, end-date (endedAt)",
+          "—"
+        ],
+        [
+          "`personRelationships`",
+          "Relationships",
+          "Dated person-to-person ties (spouse, parent, referral)",
+          "Full CRUD",
+          "Create, edit, end-date (endedAt)",
+          "—"
+        ],
+        [
+          "`relationshipTypes`",
+          "Catalog",
+          "Meaning, direction and allowed endpoints of relationship links",
+          "Read-only",
+          "Read-only",
+          "System-seeded, read-only"
+        ],
+        [
+          "`inquiries`",
+          "Sales",
+          "Every inbound form fill or source event",
+          "Read, archive",
+          "Read-only (system-created on intake)",
+          "—"
+        ],
+        [
+          "`leads`",
+          "Sales",
+          "Optional qualification work for one motion",
+          "Full CRUD",
+          "Create, edit, qualify or disqualify",
+          "—"
+        ],
+        [
+          "`leadStatuses`",
+          "Catalog",
+          "Lead qualification statuses",
+          "Edit (admin-editable)",
+          "Read-only",
+          "Admin-editable"
+        ],
+        [
+          "`leadSources`",
+          "Catalog",
+          "Lead and inquiry sources",
+          "Edit (admin-editable)",
+          "Read-only",
+          "Admin-editable"
+        ],
+        [
+          "`opportunities`",
+          "Sales",
+          "One buying decision; direct deals allowed",
+          "Full CRUD",
+          "Create, edit, advance stage",
+          "—"
+        ],
+        [
+          "`opportunityStages`",
+          "Catalog",
+          "Deal stages per pipeline (today's opportunityStatuses)",
+          "Edit (admin-editable)",
+          "Read-only",
+          "Admin-editable"
+        ],
+        [
+          "`dealParticipants`",
+          "Sales",
+          "People on a deal with role, primary flag and affiliation snapshot",
+          "Full CRUD",
+          "Add, edit role and primary, remove",
+          "—"
+        ],
+        [
+          "`dealParticipantRoles`",
+          "Catalog",
+          "Buying roles on a deal",
+          "Read-only",
+          "Read-only",
+          "System-seeded, read-only"
+        ],
+        [
+          "`stageTransitions`",
+          "Sales",
+          "Append-only lead status and deal stage history",
+          "Read-only",
+          "Read-only (append-only, system-written)",
+          "—"
+        ],
+        [
+          "`sourceIdMappings`",
+          "Identity",
+          "External IDs per integration and object type",
+          "Read-only (view, unlink)",
+          "Read-only (system-managed)",
+          "—"
+        ],
+        [
+          "`mergeRecords`",
+          "Identity",
+          "Merge log, snapshots and undo",
+          "Merge, undo merge",
+          "Read-only (or request merge)",
+          "—"
+        ]
+      ]
+    },
+    {
+      "toc": false,
+      "nav": false,
+      "type": "text",
+      "paragraphs": [
+        "Unlocking admin editing of the three read-only catalogs later needs only permission changes and an edit UI. Catalog rows keep stable IDs and keys, so renaming a label never breaks reports or integrations."
+      ]
+    },
+    {
+      "type": "text",
+      "id": "model",
+      "eyebrow": "Data model",
+      "title": "Target data model (Hydrogen convention)",
+      "paragraphs": [
+        "All 19 collections are listed below, grouped by Directory, Relationships, Sales, Identity and Catalogs. Examples use MongoDB extended JSON; stored values are real `ObjectId` and `Date` types."
+      ]
+    },
+    {
+      "toc": false,
+      "nav": false,
+      "type": "links",
+      "style": "list",
+      "items": [
+        {
+          "title": "people · Directory",
+          "href": "#schema-people"
+        },
+        {
+          "title": "contactPoints · Directory",
+          "href": "#schema-contactPoints"
+        },
+        {
+          "title": "organizations · Directory",
+          "href": "#schema-organizations"
+        },
+        {
+          "title": "personOrganizationAffiliations · Relationships",
+          "href": "#schema-personOrganizationAffiliations"
+        },
+        {
+          "title": "organizationRelationships · Relationships",
+          "href": "#schema-organizationRelationships"
+        },
+        {
+          "title": "personRelationships · Relationships",
+          "href": "#schema-personRelationships"
+        },
+        {
+          "title": "relationshipTypes · Relationships",
+          "href": "#schema-relationshipTypes"
+        },
+        {
+          "title": "inquiries · Sales",
+          "href": "#schema-inquiries"
+        },
+        {
+          "title": "leads · Sales",
+          "href": "#schema-leads"
+        },
+        {
+          "title": "opportunities · Sales",
+          "href": "#schema-opportunities"
+        },
+        {
+          "title": "dealParticipants · Sales",
+          "href": "#schema-dealParticipants"
+        },
+        {
+          "title": "stageTransitions · Sales",
+          "href": "#schema-stageTransitions"
+        },
+        {
+          "title": "sourceIdMappings · Identity",
+          "href": "#schema-sourceIdMappings"
+        },
+        {
+          "title": "mergeRecords · Identity",
+          "href": "#schema-mergeRecords"
+        },
+        {
+          "title": "organizationTypes · Catalogs",
+          "href": "#schema-organizationTypes"
+        },
+        {
+          "title": "dealParticipantRoles · Catalogs",
+          "href": "#schema-dealParticipantRoles"
+        },
+        {
+          "title": "leadStatuses · Catalogs",
+          "href": "#schema-leadStatuses"
+        },
+        {
+          "title": "leadSources · Catalogs",
+          "href": "#schema-leadSources"
+        },
+        {
+          "title": "opportunityStages · Catalogs",
+          "href": "#schema-opportunityStages"
+        }
+      ]
+    },
+    {
+      "toc": false,
+      "nav": false,
+      "type": "text",
+      "id": "schema-people",
+      "eyebrow": "Directory",
+      "title": "`people`",
+      "paragraphs": [
+        "One record per known person in the tenant. The UI labels this collection Contacts; Customers, Active leads, Unaffiliated and Raw inbound are filtered views."
+      ]
+    },
+    {
+      "toc": false,
+      "nav": false,
+      "type": "table",
+      "columns": [
+        "Field",
+        "Type",
+        "References",
+        "Rule"
+      ],
+      "rows": [
+        [
+          "`_id`",
+          "`ObjectId`",
+          "",
+          "Stable person ID, kept through merges and migration"
+        ],
+        [
+          "`key`",
+          "`string`",
+          "",
+          "Unique slug, e.g. jordan_lee_acme"
+        ],
+        [
+          "`firstName`",
+          "`string`",
+          "",
+          "Required"
+        ],
+        [
+          "`lastName`",
+          "`string`",
+          "",
+          "Required"
+        ],
+        [
+          "`fullName`",
+          "`string`",
+          "",
+          "Derived display name"
+        ],
+        [
+          "`owner`",
+          "`ObjectId`",
+          "`users`",
+          "Assigned rep"
+        ],
+        [
+          "`status`",
+          "`ObjectId`",
+          "`contactStatuses`",
+          "Existing catalog link"
+        ],
+        [
+          "`type`",
+          "`ObjectId`",
+          "`contactTypes`",
+          "Existing catalog link"
+        ],
+        [
+          "`tags`",
+          "`ObjectId[]`",
+          "`contactTags`",
+          "Existing catalog links"
+        ],
+        [
+          "`primaryEmail`",
+          "`string`",
+          "",
+          "Cached projection of the primary email contactPoint"
+        ],
+        [
+          "`primaryPhone`",
+          "`string`",
+          "",
+          "Cached projection of the primary phone contactPoint"
+        ],
+        [
+          "`primaryOrgId`",
+          "`ObjectId`",
+          "`organizations`",
+          "Cached projection from the current primary affiliation"
+        ],
+        [
+          "`primaryTitle`",
+          "`string`",
+          "",
+          "Cached title from the current primary affiliation"
+        ],
+        [
+          "`mergedIntoId`",
+          "`ObjectId`",
+          "`people`",
+          "Set on a merged-away record; reads redirect to the survivor"
+        ],
+        [
+          "`lastActivityDate`",
+          "`dateTime`",
+          "",
+          "Existing field"
+        ],
+        [
+          "`createdByUserId`",
+          "`ObjectId`",
+          "`users`",
+          "Hydrogen audit field"
+        ],
+        [
+          "`createdByDate`",
+          "`dateTime`",
+          "",
+          "Hydrogen audit field"
+        ],
+        [
+          "`updatedByUserId`",
+          "`ObjectId`",
+          "`users`",
+          "Hydrogen audit field"
+        ],
+        [
+          "`updatedByDate`",
+          "`dateTime`",
+          "",
+          "Hydrogen audit field"
+        ]
+      ]
+    },
+    {
+      "toc": false,
+      "nav": false,
+      "type": "code",
+      "filename": "people (example record)",
+      "language": "json",
+      "code": "{\n  \"_id\": { \"$oid\": \"6763f1a2b4c8d9e0f1a2b301\" },\n  \"key\": \"jordan_lee\",\n  \"firstName\": \"Jordan\",\n  \"lastName\": \"Lee\",\n  \"fullName\": \"Jordan Lee\",\n  \"owner\": { \"$oid\": \"6763f1a2b4c8d9e0f1a2b3a1\" },\n  \"status\": { \"$oid\": \"6763f1a2b4c8d9e0f1a2b3a2\" },\n  \"primaryEmail\": \"jordan.lee@acme.example\",\n  \"primaryPhone\": \"+1 415 555 0142\",\n  \"primaryOrgId\": { \"$oid\": \"6763f1a2b4c8d9e0f1a2b401\" },\n  \"primaryTitle\": \"CFO\",\n  \"mergedIntoId\": null,\n  \"createdByDate\": { \"$date\": \"2026-12-01T09:12:00Z\" },\n  \"updatedByDate\": { \"$date\": \"2026-12-18T15:40:00Z\" }\n}"
+    },
+    {
+      "toc": false,
+      "nav": false,
+      "type": "text",
+      "id": "schema-contactPoints",
+      "eyebrow": "Directory",
+      "title": "`contactPoints`",
+      "paragraphs": [
+        "First-class email, phone and other endpoints from day one, with ownership, validity, deliverability and per-endpoint consent."
+      ]
+    },
+    {
+      "toc": false,
+      "nav": false,
+      "type": "table",
+      "columns": [
+        "Field",
+        "Type",
+        "References",
+        "Rule"
+      ],
+      "rows": [
+        [
+          "`_id`",
+          "`ObjectId`",
+          "",
+          "Primary key"
+        ],
+        [
+          "`key`",
+          "`string`",
+          "",
+          "Unique slug"
+        ],
+        [
+          "`ownerType`",
+          "`string`",
+          "",
+          "person or organization"
+        ],
+        [
+          "`ownerId`",
+          "`ObjectId`",
+          "`people | organizations`",
+          "Record that holds this endpoint"
+        ],
+        [
+          "`channel`",
+          "`string`",
+          "",
+          "email, phone, mobile, social"
+        ],
+        [
+          "`value`",
+          "`string`",
+          "",
+          "As entered"
+        ],
+        [
+          "`normalizedValue`",
+          "`string`",
+          "",
+          "Lowercased email or E.164 phone; used for matching"
+        ],
+        [
+          "`label`",
+          "`string`",
+          "",
+          "work, personal, main, billing"
+        ],
+        [
+          "`isPrimary`",
+          "`boolean`",
+          "",
+          "At most one active primary per owner and channel"
+        ],
+        [
+          "`isSharedInbox`",
+          "`boolean`",
+          "",
+          "Shared endpoints are excluded from automatic person matching"
+        ],
+        [
+          "`validFrom`",
+          "`dateTime`",
+          "",
+          "When the endpoint became valid"
+        ],
+        [
+          "`validTo`",
+          "`dateTime | null`",
+          "",
+          "Set when retired, e.g. an old work email"
+        ],
+        [
+          "`deliverabilityStatus`",
+          "`string`",
+          "",
+          "unknown, valid, bounced, invalid"
+        ],
+        [
+          "`consentStatus`",
+          "`string`",
+          "",
+          "unknown, opted_in, opted_out"
+        ],
+        [
+          "`suppressed`",
+          "`boolean`",
+          "",
+          "System-enforced; reps cannot clear it"
+        ],
+        [
+          "`suppressionReason`",
+          "`string`",
+          "",
+          "unsubscribe, bounce, complaint, legal"
+        ],
+        [
+          "`verifiedAt`",
+          "`dateTime`",
+          "",
+          "Last verification"
+        ],
+        [
+          "`createdByUserId`",
+          "`ObjectId`",
+          "`users`",
+          "Hydrogen audit field"
+        ],
+        [
+          "`createdByDate`",
+          "`dateTime`",
+          "",
+          "Hydrogen audit field"
+        ],
+        [
+          "`updatedByUserId`",
+          "`ObjectId`",
+          "`users`",
+          "Hydrogen audit field"
+        ],
+        [
+          "`updatedByDate`",
+          "`dateTime`",
+          "",
+          "Hydrogen audit field"
+        ]
+      ]
+    },
+    {
+      "toc": false,
+      "nav": false,
+      "type": "code",
+      "filename": "contactPoints (example record)",
+      "language": "json",
+      "code": "{\n  \"_id\": { \"$oid\": \"6763f1a2b4c8d9e0f1a2b501\" },\n  \"key\": \"jordan_lee_email_work\",\n  \"ownerType\": \"person\",\n  \"ownerId\": { \"$oid\": \"6763f1a2b4c8d9e0f1a2b301\" },\n  \"channel\": \"email\",\n  \"value\": \"Jordan.Lee@Acme.example\",\n  \"normalizedValue\": \"jordan.lee@acme.example\",\n  \"label\": \"work\",\n  \"isPrimary\": true,\n  \"isSharedInbox\": false,\n  \"validFrom\": { \"$date\": \"2025-02-03T00:00:00Z\" },\n  \"validTo\": null,\n  \"deliverabilityStatus\": \"valid\",\n  \"consentStatus\": \"opted_in\",\n  \"suppressed\": false\n}"
+    },
+    {
+      "toc": false,
+      "nav": false,
+      "type": "text",
+      "id": "schema-organizations",
+      "eyebrow": "Directory",
+      "title": "`organizations`",
+      "paragraphs": [
+        "Groups that act as a unit: companies, churches, schools, districts and agencies. Replaces today's accounts as the organization record while keeping its IDs."
+      ]
+    },
+    {
+      "toc": false,
+      "nav": false,
+      "type": "table",
+      "columns": [
+        "Field",
+        "Type",
+        "References",
+        "Rule"
+      ],
+      "rows": [
+        [
+          "`_id`",
+          "`ObjectId`",
+          "",
+          "Kept from accounts._id during migration"
+        ],
+        [
+          "`key`",
+          "`string`",
+          "",
+          "Unique slug, e.g. acme_inc"
+        ],
+        [
+          "`name`",
+          "`string`",
+          "",
+          "Required"
+        ],
+        [
+          "`legalName`",
+          "`string`",
+          "",
+          "Optional"
+        ],
+        [
+          "`organizationTypeId`",
+          "`ObjectId`",
+          "`organizationTypes`",
+          "Seeded type"
+        ],
+        [
+          "`parentOrganizationId`",
+          "`ObjectId`",
+          "`organizations`",
+          "Hierarchy; kept from accounts.account"
+        ],
+        [
+          "`websiteUrl`",
+          "`string`",
+          "",
+          "Optional"
+        ],
+        [
+          "`domain`",
+          "`string`",
+          "",
+          "Normalized domain, a matching clue only"
+        ],
+        [
+          "`owner`",
+          "`ObjectId`",
+          "`users`",
+          "Assigned rep"
+        ],
+        [
+          "`status`",
+          "`ObjectId`",
+          "`accountStatuses`",
+          "Existing catalog link"
+        ],
+        [
+          "`industry`",
+          "`ObjectId`",
+          "`industries`",
+          "Existing catalog link"
+        ],
+        [
+          "`mergedIntoId`",
+          "`ObjectId`",
+          "`organizations`",
+          "Redirect after merge"
+        ],
+        [
+          "`createdByUserId`",
+          "`ObjectId`",
+          "`users`",
+          "Hydrogen audit field"
+        ],
+        [
+          "`createdByDate`",
+          "`dateTime`",
+          "",
+          "Hydrogen audit field"
+        ],
+        [
+          "`updatedByUserId`",
+          "`ObjectId`",
+          "`users`",
+          "Hydrogen audit field"
+        ],
+        [
+          "`updatedByDate`",
+          "`dateTime`",
+          "",
+          "Hydrogen audit field"
+        ]
+      ]
+    },
+    {
+      "toc": false,
+      "nav": false,
+      "type": "code",
+      "filename": "organizations (example record)",
+      "language": "json",
+      "code": "{\n  \"_id\": { \"$oid\": \"6763f1a2b4c8d9e0f1a2b401\" },\n  \"key\": \"acme_inc\",\n  \"name\": \"Acme Inc.\",\n  \"legalName\": \"Acme Incorporated\",\n  \"organizationTypeId\": { \"$oid\": \"6763f1a2b4c8d9e0f1a2c001\" },\n  \"parentOrganizationId\": null,\n  \"websiteUrl\": \"https://acme.example\",\n  \"domain\": \"acme.example\",\n  \"owner\": { \"$oid\": \"6763f1a2b4c8d9e0f1a2b3a1\" },\n  \"mergedIntoId\": null\n}"
+    },
+    {
+      "toc": false,
+      "nav": false,
+      "type": "text",
+      "id": "schema-personOrganizationAffiliations",
+      "eyebrow": "Relationships",
+      "title": "`personOrganizationAffiliations`",
+      "paragraphs": [
+        "Dated many-to-many ties between a person and an organization. A rehire or return creates a new period; ended periods stay for history."
+      ]
+    },
+    {
+      "toc": false,
+      "nav": false,
+      "type": "table",
+      "columns": [
+        "Field",
+        "Type",
+        "References",
+        "Rule"
+      ],
+      "rows": [
+        [
+          "`_id`",
+          "`ObjectId`",
+          "",
+          "Primary key"
+        ],
+        [
+          "`key`",
+          "`string`",
+          "",
+          "Unique slug"
+        ],
+        [
+          "`personId`",
+          "`ObjectId`",
+          "`people`",
+          "Required"
+        ],
+        [
+          "`organizationId`",
+          "`ObjectId`",
+          "`organizations`",
+          "Required"
+        ],
+        [
+          "`relationshipTypeId`",
+          "`ObjectId`",
+          "`relationshipTypes`",
+          "e.g. employment, membership, volunteer"
+        ],
+        [
+          "`title`",
+          "`string`",
+          "",
+          "Position during this period, e.g. CFO"
+        ],
+        [
+          "`department`",
+          "`string`",
+          "",
+          "Optional"
+        ],
+        [
+          "`isPrimary`",
+          "`boolean`",
+          "",
+          "Explicit primary flag set by a user"
+        ],
+        [
+          "`startedAt`",
+          "`dateTime | null`",
+          "",
+          "Start of the period; null if unknown"
+        ],
+        [
+          "`endedAt`",
+          "`dateTime | null`",
+          "",
+          "End of the period; null while current"
+        ],
+        [
+          "`effectiveAt`",
+          "`dateTime`",
+          "",
+          "When the change took effect"
+        ],
+        [
+          "`recordedAt`",
+          "`dateTime`",
+          "",
+          "When the system recorded it"
+        ],
+        [
+          "`createdByUserId`",
+          "`ObjectId`",
+          "`users`",
+          "Hydrogen audit field"
+        ],
+        [
+          "`createdByDate`",
+          "`dateTime`",
+          "",
+          "Hydrogen audit field"
+        ],
+        [
+          "`updatedByUserId`",
+          "`ObjectId`",
+          "`users`",
+          "Hydrogen audit field"
+        ],
+        [
+          "`updatedByDate`",
+          "`dateTime`",
+          "",
+          "Hydrogen audit field"
+        ]
+      ]
+    },
+    {
+      "toc": false,
+      "nav": false,
+      "type": "code",
+      "filename": "personOrganizationAffiliations (example record)",
+      "language": "json",
+      "code": "{\n  \"_id\": { \"$oid\": \"6763f1a2b4c8d9e0f1a2b601\" },\n  \"key\": \"jordan_lee_acme_employment_2025\",\n  \"personId\": { \"$oid\": \"6763f1a2b4c8d9e0f1a2b301\" },\n  \"organizationId\": { \"$oid\": \"6763f1a2b4c8d9e0f1a2b401\" },\n  \"relationshipTypeId\": { \"$oid\": \"6763f1a2b4c8d9e0f1a2c101\" },\n  \"title\": \"CFO\",\n  \"department\": \"Finance\",\n  \"isPrimary\": true,\n  \"startedAt\": { \"$date\": \"2025-02-03T00:00:00Z\" },\n  \"endedAt\": null,\n  \"effectiveAt\": { \"$date\": \"2025-02-03T00:00:00Z\" },\n  \"recordedAt\": { \"$date\": \"2025-02-05T10:00:00Z\" }\n}"
+    },
+    {
+      "toc": false,
+      "nav": false,
+      "type": "text",
+      "id": "schema-organizationRelationships",
+      "eyebrow": "Relationships",
+      "title": "`organizationRelationships`",
+      "paragraphs": [
+        "Dated ties between organizations, such as parent and subsidiary, network membership or partnership."
+      ]
+    },
+    {
+      "toc": false,
+      "nav": false,
+      "type": "table",
+      "columns": [
+        "Field",
+        "Type",
+        "References",
+        "Rule"
+      ],
+      "rows": [
+        [
+          "`_id`",
+          "`ObjectId`",
+          "",
+          "Primary key"
+        ],
+        [
+          "`key`",
+          "`string`",
+          "",
+          "Unique slug"
+        ],
+        [
+          "`sourceOrganizationId`",
+          "`ObjectId`",
+          "`organizations`",
+          "Forward side, e.g. subsidiary"
+        ],
+        [
+          "`targetOrganizationId`",
+          "`ObjectId`",
+          "`organizations`",
+          "Inverse side, e.g. parent"
+        ],
+        [
+          "`relationshipTypeId`",
+          "`ObjectId`",
+          "`relationshipTypes`",
+          "Type with sourceEntity and targetEntity = organization"
+        ],
+        [
+          "`startedAt`",
+          "`dateTime | null`",
+          "",
+          "Optional"
+        ],
+        [
+          "`endedAt`",
+          "`dateTime | null`",
+          "",
+          "Null while current"
+        ],
+        [
+          "`createdByUserId`",
+          "`ObjectId`",
+          "`users`",
+          "Hydrogen audit field"
+        ],
+        [
+          "`createdByDate`",
+          "`dateTime`",
+          "",
+          "Hydrogen audit field"
+        ],
+        [
+          "`updatedByUserId`",
+          "`ObjectId`",
+          "`users`",
+          "Hydrogen audit field"
+        ],
+        [
+          "`updatedByDate`",
+          "`dateTime`",
+          "",
+          "Hydrogen audit field"
+        ]
+      ]
+    },
+    {
+      "toc": false,
+      "nav": false,
+      "type": "code",
+      "filename": "organizationRelationships (example record)",
+      "language": "json",
+      "code": "{\n  \"_id\": { \"$oid\": \"6763f1a2b4c8d9e0f1a2b701\" },\n  \"key\": \"grace_school_grace_church_campus\",\n  \"sourceOrganizationId\": { \"$oid\": \"6763f1a2b4c8d9e0f1a2b402\" },\n  \"targetOrganizationId\": { \"$oid\": \"6763f1a2b4c8d9e0f1a2b403\" },\n  \"relationshipTypeId\": { \"$oid\": \"6763f1a2b4c8d9e0f1a2c103\" },\n  \"startedAt\": { \"$date\": \"2019-08-01T00:00:00Z\" },\n  \"endedAt\": null\n}"
+    },
+    {
+      "toc": false,
+      "nav": false,
+      "type": "text",
+      "id": "schema-personRelationships",
+      "eyebrow": "Relationships",
+      "title": "`personRelationships`",
+      "paragraphs": [
+        "Dated ties between people, such as spouse, parent or referral. Symmetric types are stored once in canonical order."
+      ]
+    },
+    {
+      "toc": false,
+      "nav": false,
+      "type": "table",
+      "columns": [
+        "Field",
+        "Type",
+        "References",
+        "Rule"
+      ],
+      "rows": [
+        [
+          "`_id`",
+          "`ObjectId`",
+          "",
+          "Primary key"
+        ],
+        [
+          "`key`",
+          "`string`",
+          "",
+          "Unique slug"
+        ],
+        [
+          "`sourcePersonId`",
+          "`ObjectId`",
+          "`people`",
+          "Forward side"
+        ],
+        [
+          "`targetPersonId`",
+          "`ObjectId`",
+          "`people`",
+          "Inverse side"
+        ],
+        [
+          "`relationshipTypeId`",
+          "`ObjectId`",
+          "`relationshipTypes`",
+          "Type with sourceEntity and targetEntity = person"
+        ],
+        [
+          "`startedAt`",
+          "`dateTime | null`",
+          "",
+          "Optional"
+        ],
+        [
+          "`endedAt`",
+          "`dateTime | null`",
+          "",
+          "Null while current"
+        ],
+        [
+          "`createdByUserId`",
+          "`ObjectId`",
+          "`users`",
+          "Hydrogen audit field"
+        ],
+        [
+          "`createdByDate`",
+          "`dateTime`",
+          "",
+          "Hydrogen audit field"
+        ],
+        [
+          "`updatedByUserId`",
+          "`ObjectId`",
+          "`users`",
+          "Hydrogen audit field"
+        ],
+        [
+          "`updatedByDate`",
+          "`dateTime`",
+          "",
+          "Hydrogen audit field"
+        ]
+      ]
+    },
+    {
+      "toc": false,
+      "nav": false,
+      "type": "code",
+      "filename": "personRelationships (example record)",
+      "language": "json",
+      "code": "{\n  \"_id\": { \"$oid\": \"6763f1a2b4c8d9e0f1a2b801\" },\n  \"key\": \"alex_rivera_sam_rivera_spouse\",\n  \"sourcePersonId\": { \"$oid\": \"6763f1a2b4c8d9e0f1a2b302\" },\n  \"targetPersonId\": { \"$oid\": \"6763f1a2b4c8d9e0f1a2b303\" },\n  \"relationshipTypeId\": { \"$oid\": \"6763f1a2b4c8d9e0f1a2c104\" },\n  \"startedAt\": null,\n  \"endedAt\": null\n}"
+    },
+    {
+      "toc": false,
+      "nav": false,
+      "type": "text",
+      "id": "schema-relationshipTypes",
+      "eyebrow": "Relationships",
+      "title": "`relationshipTypes`",
+      "paragraphs": [
+        "Seeded catalog of link meanings. Read-only in v1 for admins and reps."
+      ]
+    },
+    {
+      "toc": false,
+      "nav": false,
+      "type": "table",
+      "columns": [
+        "Field",
+        "Type",
+        "References",
+        "Rule"
+      ],
+      "rows": [
+        [
+          "`_id`",
+          "`ObjectId`",
+          "",
+          "Primary key"
+        ],
+        [
+          "`key`",
+          "`string`",
+          "",
+          "Unique slug, e.g. employment"
+        ],
+        [
+          "`name`",
+          "`string`",
+          "",
+          "Display name"
+        ],
+        [
+          "`appliesTo`",
+          "`string`",
+          "",
+          "personOrganizationAffiliations, organizationRelationships or personRelationships"
+        ],
+        [
+          "`sourceEntity`",
+          "`string`",
+          "",
+          "person or organization"
+        ],
+        [
+          "`targetEntity`",
+          "`string`",
+          "",
+          "person or organization"
+        ],
+        [
+          "`forwardLabel`",
+          "`string`",
+          "",
+          "e.g. Employee"
+        ],
+        [
+          "`inverseLabel`",
+          "`string`",
+          "",
+          "e.g. Employer"
+        ],
+        [
+          "`isSymmetric`",
+          "`boolean`",
+          "",
+          "Symmetric pairs are stored once"
+        ],
+        [
+          "`allowsCycles`",
+          "`boolean`",
+          "",
+          "false for hierarchies"
+        ],
+        [
+          "`systemSeeded`",
+          "`boolean`",
+          "",
+          "true in v1"
+        ],
+        [
+          "`sortOrder`",
+          "`number`",
+          "",
+          "Display order"
+        ]
+      ]
+    },
+    {
+      "toc": false,
+      "nav": false,
+      "type": "code",
+      "filename": "relationshipTypes (seed records)",
+      "language": "json",
+      "code": "[\n  { \"_id\": { \"$oid\": \"6763f1a2b4c8d9e0f1a2c101\" }, \"key\": \"employment\", \"name\": \"Employment\", \"appliesTo\": \"personOrganizationAffiliations\", \"sourceEntity\": \"person\", \"targetEntity\": \"organization\", \"forwardLabel\": \"Employee\", \"inverseLabel\": \"Employer\", \"isSymmetric\": false, \"allowsCycles\": true, \"systemSeeded\": true },\n  { \"_id\": { \"$oid\": \"6763f1a2b4c8d9e0f1a2c102\" }, \"key\": \"membership\", \"name\": \"Membership\", \"appliesTo\": \"personOrganizationAffiliations\", \"sourceEntity\": \"person\", \"targetEntity\": \"organization\", \"forwardLabel\": \"Member\", \"inverseLabel\": \"Has member\", \"isSymmetric\": false, \"allowsCycles\": true, \"systemSeeded\": true },\n  { \"_id\": { \"$oid\": \"6763f1a2b4c8d9e0f1a2c103\" }, \"key\": \"parent_subsidiary\", \"name\": \"Parent / subsidiary\", \"appliesTo\": \"organizationRelationships\", \"sourceEntity\": \"organization\", \"targetEntity\": \"organization\", \"forwardLabel\": \"Subsidiary of\", \"inverseLabel\": \"Parent of\", \"isSymmetric\": false, \"allowsCycles\": false, \"systemSeeded\": true },\n  { \"_id\": { \"$oid\": \"6763f1a2b4c8d9e0f1a2c104\" }, \"key\": \"spouse\", \"name\": \"Spouse\", \"appliesTo\": \"personRelationships\", \"sourceEntity\": \"person\", \"targetEntity\": \"person\", \"forwardLabel\": \"Spouse\", \"inverseLabel\": \"Spouse\", \"isSymmetric\": true, \"allowsCycles\": true, \"systemSeeded\": true }\n]"
+    },
+    {
+      "toc": false,
+      "nav": false,
+      "type": "text",
+      "id": "schema-inquiries",
+      "eyebrow": "Sales",
+      "title": "`inquiries`",
+      "paragraphs": [
+        "Append-only log of every inbound form fill, import event or source event. System-created on intake."
+      ]
+    },
+    {
+      "toc": false,
+      "nav": false,
+      "type": "table",
+      "columns": [
+        "Field",
+        "Type",
+        "References",
+        "Rule"
+      ],
+      "rows": [
+        [
+          "`_id`",
+          "`ObjectId`",
+          "",
+          "Primary key"
+        ],
+        [
+          "`key`",
+          "`string`",
+          "",
+          "Unique slug"
+        ],
+        [
+          "`receivedAt`",
+          "`dateTime`",
+          "",
+          "When the event arrived"
+        ],
+        [
+          "`sourceId`",
+          "`ObjectId`",
+          "`leadSources`",
+          "Where it came from"
+        ],
+        [
+          "`channel`",
+          "`string`",
+          "",
+          "form, email, import, chat, phone"
+        ],
+        [
+          "`externalEventId`",
+          "`string`",
+          "",
+          "Provider event ID for idempotent intake"
+        ],
+        [
+          "`rawPayload`",
+          "`json`",
+          "",
+          "Original submission, never rewritten"
+        ],
+        [
+          "`submittedEmail`",
+          "`string`",
+          "",
+          "Normalized submitted email"
+        ],
+        [
+          "`personId`",
+          "`ObjectId | null`",
+          "`people`",
+          "Resolved person, if known"
+        ],
+        [
+          "`organizationId`",
+          "`ObjectId | null`",
+          "`organizations`",
+          "Resolved organization, if known"
+        ],
+        [
+          "`productId`",
+          "`ObjectId | null`",
+          "`products`",
+          "Interest, used for the motion"
+        ],
+        [
+          "`motionKey`",
+          "`string`",
+          "",
+          "Qualification motion, e.g. crm_new_business"
+        ],
+        [
+          "`leadId`",
+          "`ObjectId | null`",
+          "`leads`",
+          "Lead this inquiry opened or attached to"
+        ],
+        [
+          "`resolution`",
+          "`string`",
+          "",
+          "unresolved, attached, opened_lead, bypassed"
+        ],
+        [
+          "`archived`",
+          "`boolean`",
+          "",
+          "Admin archive flag"
+        ],
+        [
+          "`createdByUserId`",
+          "`ObjectId`",
+          "`users`",
+          "Hydrogen audit field"
+        ],
+        [
+          "`createdByDate`",
+          "`dateTime`",
+          "",
+          "Hydrogen audit field"
+        ],
+        [
+          "`updatedByUserId`",
+          "`ObjectId`",
+          "`users`",
+          "Hydrogen audit field"
+        ],
+        [
+          "`updatedByDate`",
+          "`dateTime`",
+          "",
+          "Hydrogen audit field"
+        ]
+      ]
+    },
+    {
+      "toc": false,
+      "nav": false,
+      "type": "code",
+      "filename": "inquiries (example record)",
+      "language": "json",
+      "code": "{\n  \"_id\": { \"$oid\": \"6763f1a2b4c8d9e0f1a2b901\" },\n  \"key\": \"inq_2026_12_18_0007\",\n  \"receivedAt\": { \"$date\": \"2026-12-18T14:02:11Z\" },\n  \"sourceId\": { \"$oid\": \"6763f1a2b4c8d9e0f1a2c301\" },\n  \"channel\": \"form\",\n  \"externalEventId\": \"form_9f2c71\",\n  \"submittedEmail\": \"jordan.lee@acme.example\",\n  \"personId\": { \"$oid\": \"6763f1a2b4c8d9e0f1a2b301\" },\n  \"organizationId\": { \"$oid\": \"6763f1a2b4c8d9e0f1a2b401\" },\n  \"productId\": { \"$oid\": \"6763f1a2b4c8d9e0f1a2d001\" },\n  \"motionKey\": \"crm_new_business\",\n  \"leadId\": { \"$oid\": \"6763f1a2b4c8d9e0f1a2ba01\" },\n  \"resolution\": \"attached\",\n  \"archived\": false\n}"
+    },
+    {
+      "toc": false,
+      "nav": false,
+      "type": "text",
+      "id": "schema-leads",
+      "eyebrow": "Sales",
+      "title": "`leads`",
+      "paragraphs": [
+        "Optional qualification work. A lead references a person or organization and holds no identity fields of its own."
+      ]
+    },
+    {
+      "toc": false,
+      "nav": false,
+      "type": "table",
+      "columns": [
+        "Field",
+        "Type",
+        "References",
+        "Rule"
+      ],
+      "rows": [
+        [
+          "`_id`",
+          "`ObjectId`",
+          "",
+          "Primary key; existing lead IDs are kept"
+        ],
+        [
+          "`key`",
+          "`string`",
+          "",
+          "Unique slug"
+        ],
+        [
+          "`personId`",
+          "`ObjectId | null`",
+          "`people`",
+          "At least one of personId or organizationId"
+        ],
+        [
+          "`organizationId`",
+          "`ObjectId | null`",
+          "`organizations`",
+          "Organization in context"
+        ],
+        [
+          "`productId`",
+          "`ObjectId | null`",
+          "`products`",
+          "Product of interest"
+        ],
+        [
+          "`motionKey`",
+          "`string`",
+          "",
+          "Qualification motion"
+        ],
+        [
+          "`status`",
+          "`ObjectId`",
+          "`leadStatuses`",
+          "Admin-editable catalog"
+        ],
+        [
+          "`source`",
+          "`ObjectId`",
+          "`leadSources`",
+          "Admin-editable catalog"
+        ],
+        [
+          "`owner`",
+          "`ObjectId`",
+          "`users`",
+          "Assigned rep"
+        ],
+        [
+          "`score`",
+          "`number`",
+          "",
+          "Existing leadScore"
+        ],
+        [
+          "`openedAt`",
+          "`dateTime`",
+          "",
+          "When qualification started"
+        ],
+        [
+          "`closedAt`",
+          "`dateTime | null`",
+          "",
+          "Set when qualified or disqualified"
+        ],
+        [
+          "`qualifiedOpportunityId`",
+          "`ObjectId | null`",
+          "`opportunities`",
+          "Deal opened from this lead"
+        ],
+        [
+          "`inquiryCount`",
+          "`number`",
+          "",
+          "Cached count of attached inquiries"
+        ],
+        [
+          "`createdByUserId`",
+          "`ObjectId`",
+          "`users`",
+          "Hydrogen audit field"
+        ],
+        [
+          "`createdByDate`",
+          "`dateTime`",
+          "",
+          "Hydrogen audit field"
+        ],
+        [
+          "`updatedByUserId`",
+          "`ObjectId`",
+          "`users`",
+          "Hydrogen audit field"
+        ],
+        [
+          "`updatedByDate`",
+          "`dateTime`",
+          "",
+          "Hydrogen audit field"
+        ]
+      ]
+    },
+    {
+      "toc": false,
+      "nav": false,
+      "type": "code",
+      "filename": "leads (example record)",
+      "language": "json",
+      "code": "{\n  \"_id\": { \"$oid\": \"6763f1a2b4c8d9e0f1a2ba01\" },\n  \"key\": \"lead_jordan_lee_crm_new_business_2026_12\",\n  \"personId\": { \"$oid\": \"6763f1a2b4c8d9e0f1a2b301\" },\n  \"organizationId\": { \"$oid\": \"6763f1a2b4c8d9e0f1a2b401\" },\n  \"productId\": { \"$oid\": \"6763f1a2b4c8d9e0f1a2d001\" },\n  \"motionKey\": \"crm_new_business\",\n  \"status\": { \"$oid\": \"6763f1a2b4c8d9e0f1a2c302\" },\n  \"source\": { \"$oid\": \"6763f1a2b4c8d9e0f1a2c301\" },\n  \"owner\": { \"$oid\": \"6763f1a2b4c8d9e0f1a2b3a1\" },\n  \"score\": 62,\n  \"openedAt\": { \"$date\": \"2026-12-10T08:00:00Z\" },\n  \"closedAt\": null,\n  \"qualifiedOpportunityId\": null,\n  \"inquiryCount\": 3\n}"
+    },
+    {
+      "toc": false,
+      "nav": false,
+      "type": "text",
+      "id": "schema-opportunities",
+      "eyebrow": "Sales",
+      "title": "`opportunities`",
+      "paragraphs": [
+        "One buying decision. Can be opened from a lead, created directly, or recorded from self-service."
+      ]
+    },
+    {
+      "toc": false,
+      "nav": false,
+      "type": "table",
+      "columns": [
+        "Field",
+        "Type",
+        "References",
+        "Rule"
+      ],
+      "rows": [
+        [
+          "`_id`",
+          "`ObjectId`",
+          "",
+          "Primary key; existing IDs kept"
+        ],
+        [
+          "`key`",
+          "`string`",
+          "",
+          "Unique slug"
+        ],
+        [
+          "`name`",
+          "`string`",
+          "",
+          "Required"
+        ],
+        [
+          "`buyerOrganizationId`",
+          "`ObjectId | null`",
+          "`organizations`",
+          "Primary buyer when it is an organization (today's account)"
+        ],
+        [
+          "`buyerPersonId`",
+          "`ObjectId | null`",
+          "`people`",
+          "Primary buyer when it is a person"
+        ],
+        [
+          "`originLeadId`",
+          "`ObjectId | null`",
+          "`leads`",
+          "Optional origin lead"
+        ],
+        [
+          "`contributingLeadIds`",
+          "`ObjectId[]`",
+          "`leads`",
+          "Other leads that fed this deal"
+        ],
+        [
+          "`pipeline`",
+          "`ObjectId`",
+          "`salesPipelines`",
+          "Existing pipeline link"
+        ],
+        [
+          "`stage`",
+          "`ObjectId`",
+          "`opportunityStages`",
+          "Current stage, easy to query"
+        ],
+        [
+          "`owner`",
+          "`ObjectId`",
+          "`users`",
+          "Assigned salesperson"
+        ],
+        [
+          "`amount`",
+          "`currency`",
+          "",
+          "Deal value"
+        ],
+        [
+          "`currency`",
+          "`string`",
+          "",
+          "ISO currency code"
+        ],
+        [
+          "`closeDate`",
+          "`date`",
+          "",
+          "Expected close"
+        ],
+        [
+          "`entryPath`",
+          "`string`",
+          "",
+          "lead, direct or self_service"
+        ],
+        [
+          "`createdByUserId`",
+          "`ObjectId`",
+          "`users`",
+          "Hydrogen audit field"
+        ],
+        [
+          "`createdByDate`",
+          "`dateTime`",
+          "",
+          "Hydrogen audit field"
+        ],
+        [
+          "`updatedByUserId`",
+          "`ObjectId`",
+          "`users`",
+          "Hydrogen audit field"
+        ],
+        [
+          "`updatedByDate`",
+          "`dateTime`",
+          "",
+          "Hydrogen audit field"
+        ]
+      ]
+    },
+    {
+      "toc": false,
+      "nav": false,
+      "type": "code",
+      "filename": "opportunities (example record)",
+      "language": "json",
+      "code": "{\n  \"_id\": { \"$oid\": \"6763f1a2b4c8d9e0f1a2bb01\" },\n  \"key\": \"acme_crm_2027\",\n  \"name\": \"Acme CRM 2027\",\n  \"buyerOrganizationId\": { \"$oid\": \"6763f1a2b4c8d9e0f1a2b401\" },\n  \"buyerPersonId\": null,\n  \"originLeadId\": { \"$oid\": \"6763f1a2b4c8d9e0f1a2ba01\" },\n  \"contributingLeadIds\": [],\n  \"pipeline\": { \"$oid\": \"6763f1a2b4c8d9e0f1a2c401\" },\n  \"stage\": { \"$oid\": \"6763f1a2b4c8d9e0f1a2c402\" },\n  \"owner\": { \"$oid\": \"6763f1a2b4c8d9e0f1a2b3a1\" },\n  \"amount\": 25000,\n  \"currency\": \"USD\",\n  \"closeDate\": { \"$date\": \"2027-02-28T00:00:00Z\" },\n  \"entryPath\": \"lead\"\n}"
+    },
+    {
+      "toc": false,
+      "nav": false,
+      "type": "text",
+      "id": "schema-dealParticipants",
+      "eyebrow": "Sales",
+      "title": "`dealParticipants`",
+      "paragraphs": [
+        "Many-to-many link between deals and people, with the role on that deal, a primary flag and the affiliation as it stood then."
+      ]
+    },
+    {
+      "toc": false,
+      "nav": false,
+      "type": "table",
+      "columns": [
+        "Field",
+        "Type",
+        "References",
+        "Rule"
+      ],
+      "rows": [
+        [
+          "`_id`",
+          "`ObjectId`",
+          "",
+          "Primary key"
+        ],
+        [
+          "`key`",
+          "`string`",
+          "",
+          "Unique slug"
+        ],
+        [
+          "`opportunityId`",
+          "`ObjectId`",
+          "`opportunities`",
+          "Required"
+        ],
+        [
+          "`personId`",
+          "`ObjectId`",
+          "`people`",
+          "Required"
+        ],
+        [
+          "`roleId`",
+          "`ObjectId`",
+          "`dealParticipantRoles`",
+          "Role on this deal"
+        ],
+        [
+          "`isPrimary`",
+          "`boolean`",
+          "",
+          "At most one active primary per deal"
+        ],
+        [
+          "`affiliationId`",
+          "`ObjectId | null`",
+          "`personOrganizationAffiliations`",
+          "Affiliation in effect when added"
+        ],
+        [
+          "`snapshotOrganizationId`",
+          "`ObjectId | null`",
+          "`organizations`",
+          "Organization the person represented"
+        ],
+        [
+          "`snapshotTitle`",
+          "`string | null`",
+          "",
+          "Title at that time"
+        ],
+        [
+          "`representedOrganizationId`",
+          "`ObjectId | null`",
+          "`organizations`",
+          "For consultants acting for a firm"
+        ],
+        [
+          "`active`",
+          "`boolean`",
+          "",
+          "false when removed; kept for history"
+        ],
+        [
+          "`createdByUserId`",
+          "`ObjectId`",
+          "`users`",
+          "Hydrogen audit field"
+        ],
+        [
+          "`createdByDate`",
+          "`dateTime`",
+          "",
+          "Hydrogen audit field"
+        ],
+        [
+          "`updatedByUserId`",
+          "`ObjectId`",
+          "`users`",
+          "Hydrogen audit field"
+        ],
+        [
+          "`updatedByDate`",
+          "`dateTime`",
+          "",
+          "Hydrogen audit field"
+        ]
+      ]
+    },
+    {
+      "toc": false,
+      "nav": false,
+      "type": "code",
+      "filename": "dealParticipants (example record)",
+      "language": "json",
+      "code": "{\n  \"_id\": { \"$oid\": \"6763f1a2b4c8d9e0f1a2bc01\" },\n  \"key\": \"acme_crm_2027_jordan_lee\",\n  \"opportunityId\": { \"$oid\": \"6763f1a2b4c8d9e0f1a2bb01\" },\n  \"personId\": { \"$oid\": \"6763f1a2b4c8d9e0f1a2b301\" },\n  \"roleId\": { \"$oid\": \"6763f1a2b4c8d9e0f1a2c201\" },\n  \"isPrimary\": true,\n  \"affiliationId\": { \"$oid\": \"6763f1a2b4c8d9e0f1a2b601\" },\n  \"snapshotOrganizationId\": { \"$oid\": \"6763f1a2b4c8d9e0f1a2b401\" },\n  \"snapshotTitle\": \"CFO\",\n  \"representedOrganizationId\": { \"$oid\": \"6763f1a2b4c8d9e0f1a2b401\" },\n  \"active\": true\n}"
+    },
+    {
+      "toc": false,
+      "nav": false,
+      "type": "text",
+      "id": "schema-stageTransitions",
+      "eyebrow": "Sales",
+      "title": "`stageTransitions`",
+      "paragraphs": [
+        "Append-only history of lead status and deal stage changes, including reopenings. Written only by the system."
+      ]
+    },
+    {
+      "toc": false,
+      "nav": false,
+      "type": "table",
+      "columns": [
+        "Field",
+        "Type",
+        "References",
+        "Rule"
+      ],
+      "rows": [
+        [
+          "`_id`",
+          "`ObjectId`",
+          "",
+          "Primary key"
+        ],
+        [
+          "`key`",
+          "`string`",
+          "",
+          "Unique slug"
+        ],
+        [
+          "`subjectType`",
+          "`string`",
+          "",
+          "lead or opportunity"
+        ],
+        [
+          "`subjectId`",
+          "`ObjectId`",
+          "`leads | opportunities`",
+          "Record that changed"
+        ],
+        [
+          "`pipelineId`",
+          "`ObjectId | null`",
+          "`salesPipelines`",
+          "For deals"
+        ],
+        [
+          "`fromStageId`",
+          "`ObjectId | null`",
+          "`leadStatuses | opportunityStages`",
+          "Null on creation"
+        ],
+        [
+          "`toStageId`",
+          "`ObjectId`",
+          "`leadStatuses | opportunityStages`",
+          "New status or stage"
+        ],
+        [
+          "`actorUserId`",
+          "`ObjectId | null`",
+          "`users`",
+          "Null for system changes"
+        ],
+        [
+          "`reason`",
+          "`string`",
+          "",
+          "Optional reason"
+        ],
+        [
+          "`effectiveAt`",
+          "`dateTime`",
+          "",
+          "When the change took effect"
+        ],
+        [
+          "`recordedAt`",
+          "`dateTime`",
+          "",
+          "When it was written"
+        ]
+      ]
+    },
+    {
+      "toc": false,
+      "nav": false,
+      "type": "code",
+      "filename": "stageTransitions (example record)",
+      "language": "json",
+      "code": "{\n  \"_id\": { \"$oid\": \"6763f1a2b4c8d9e0f1a2bd01\" },\n  \"key\": \"st_acme_crm_2027_0003\",\n  \"subjectType\": \"opportunity\",\n  \"subjectId\": { \"$oid\": \"6763f1a2b4c8d9e0f1a2bb01\" },\n  \"pipelineId\": { \"$oid\": \"6763f1a2b4c8d9e0f1a2c401\" },\n  \"fromStageId\": { \"$oid\": \"6763f1a2b4c8d9e0f1a2c402\" },\n  \"toStageId\": { \"$oid\": \"6763f1a2b4c8d9e0f1a2c403\" },\n  \"actorUserId\": { \"$oid\": \"6763f1a2b4c8d9e0f1a2b3a1\" },\n  \"reason\": \"Proposal sent\",\n  \"effectiveAt\": { \"$date\": \"2026-12-17T00:00:00Z\" },\n  \"recordedAt\": { \"$date\": \"2026-12-18T09:15:00Z\" }\n}"
+    },
+    {
+      "toc": false,
+      "nav": false,
+      "type": "text",
+      "id": "schema-sourceIdMappings",
+      "eyebrow": "Identity",
+      "title": "`sourceIdMappings`",
+      "paragraphs": [
+        "Maps an external system's ID to one internal record, scoped by integration and object type, so retries and reimports do not create duplicates."
+      ]
+    },
+    {
+      "toc": false,
+      "nav": false,
+      "type": "table",
+      "columns": [
+        "Field",
+        "Type",
+        "References",
+        "Rule"
+      ],
+      "rows": [
+        [
+          "`_id`",
+          "`ObjectId`",
+          "",
+          "Primary key"
+        ],
+        [
+          "`key`",
+          "`string`",
+          "",
+          "Unique slug"
+        ],
+        [
+          "`integrationId`",
+          "`ObjectId`",
+          "",
+          "Integration instance"
+        ],
+        [
+          "`objectType`",
+          "`string`",
+          "",
+          "people, organizations, leads, opportunities"
+        ],
+        [
+          "`externalId`",
+          "`string`",
+          "",
+          "ID in the source system"
+        ],
+        [
+          "`recordId`",
+          "`ObjectId`",
+          "`target collection`",
+          "Internal record"
+        ],
+        [
+          "`active`",
+          "`boolean`",
+          "",
+          "false after an admin unlink"
+        ],
+        [
+          "`lastSeenAt`",
+          "`dateTime`",
+          "",
+          "Last import that used it"
+        ],
+        [
+          "`createdByUserId`",
+          "`ObjectId`",
+          "`users`",
+          "Hydrogen audit field"
+        ],
+        [
+          "`createdByDate`",
+          "`dateTime`",
+          "",
+          "Hydrogen audit field"
+        ],
+        [
+          "`updatedByUserId`",
+          "`ObjectId`",
+          "`users`",
+          "Hydrogen audit field"
+        ],
+        [
+          "`updatedByDate`",
+          "`dateTime`",
+          "",
+          "Hydrogen audit field"
+        ]
+      ]
+    },
+    {
+      "toc": false,
+      "nav": false,
+      "type": "code",
+      "filename": "sourceIdMappings (example record)",
+      "language": "json",
+      "code": "{\n  \"_id\": { \"$oid\": \"6763f1a2b4c8d9e0f1a2be01\" },\n  \"key\": \"hubspot_people_7\",\n  \"integrationId\": { \"$oid\": \"6763f1a2b4c8d9e0f1a2e001\" },\n  \"objectType\": \"people\",\n  \"externalId\": \"7\",\n  \"recordId\": { \"$oid\": \"6763f1a2b4c8d9e0f1a2b301\" },\n  \"active\": true,\n  \"lastSeenAt\": { \"$date\": \"2026-12-18T02:00:00Z\" }\n}"
+    },
+    {
+      "toc": false,
+      "nav": false,
+      "type": "text",
+      "id": "schema-mergeRecords",
+      "eyebrow": "Identity",
+      "title": "`mergeRecords`",
+      "paragraphs": [
+        "Log of merges with before-images and moved references, so any merge can be undone."
+      ]
+    },
+    {
+      "toc": false,
+      "nav": false,
+      "type": "table",
+      "columns": [
+        "Field",
+        "Type",
+        "References",
+        "Rule"
+      ],
+      "rows": [
+        [
+          "`_id`",
+          "`ObjectId`",
+          "",
+          "Primary key"
+        ],
+        [
+          "`key`",
+          "`string`",
+          "",
+          "Unique slug"
+        ],
+        [
+          "`objectType`",
+          "`string`",
+          "",
+          "people or organizations"
+        ],
+        [
+          "`survivorId`",
+          "`ObjectId`",
+          "`people | organizations`",
+          "Record that remains"
+        ],
+        [
+          "`mergedId`",
+          "`ObjectId`",
+          "`people | organizations`",
+          "Record merged away"
+        ],
+        [
+          "`status`",
+          "`string`",
+          "",
+          "applied or undone"
+        ],
+        [
+          "`matchRule`",
+          "`string`",
+          "",
+          "Rule or review decision that justified the merge"
+        ],
+        [
+          "`survivorBefore`",
+          "`json`",
+          "",
+          "Survivor snapshot before merge"
+        ],
+        [
+          "`mergedBefore`",
+          "`json`",
+          "",
+          "Merged record snapshot before merge"
+        ],
+        [
+          "`movedReferences`",
+          "`json`",
+          "",
+          "Links repointed, by collection and ID"
+        ],
+        [
+          "`mergedByUserId`",
+          "`ObjectId`",
+          "`users`",
+          "Admin who merged"
+        ],
+        [
+          "`undoneByUserId`",
+          "`ObjectId | null`",
+          "`users`",
+          "Admin who undid it"
+        ],
+        [
+          "`effectiveAt`",
+          "`dateTime`",
+          "",
+          "When the merge took effect"
+        ],
+        [
+          "`recordedAt`",
+          "`dateTime`",
+          "",
+          "When it was written"
+        ]
+      ]
+    },
+    {
+      "toc": false,
+      "nav": false,
+      "type": "code",
+      "filename": "mergeRecords (example record)",
+      "language": "json",
+      "code": "{\n  \"_id\": { \"$oid\": \"6763f1a2b4c8d9e0f1a2bf01\" },\n  \"key\": \"merge_people_2026_12_18_01\",\n  \"objectType\": \"people\",\n  \"survivorId\": { \"$oid\": \"6763f1a2b4c8d9e0f1a2b301\" },\n  \"mergedId\": { \"$oid\": \"6763f1a2b4c8d9e0f1a2b304\" },\n  \"status\": \"applied\",\n  \"matchRule\": \"source_id_mapping\",\n  \"movedReferences\": { \"dealParticipants\": [\"6763f1a2b4c8d9e0f1a2bc02\"], \"contactPoints\": [\"6763f1a2b4c8d9e0f1a2b502\"] },\n  \"mergedByUserId\": { \"$oid\": \"6763f1a2b4c8d9e0f1a2b3a9\" },\n  \"undoneByUserId\": null,\n  \"effectiveAt\": { \"$date\": \"2026-12-18T16:00:00Z\" },\n  \"recordedAt\": { \"$date\": \"2026-12-18T16:00:00Z\" }\n}"
+    },
+    {
+      "toc": false,
+      "nav": false,
+      "type": "text",
+      "id": "schema-organizationTypes",
+      "eyebrow": "Catalogs",
+      "title": "`organizationTypes`",
+      "paragraphs": [
+        "Seeded organization classification. Read-only in v1."
+      ]
+    },
+    {
+      "toc": false,
+      "nav": false,
+      "type": "table",
+      "columns": [
+        "Field",
+        "Type",
+        "References",
+        "Rule"
+      ],
+      "rows": [
+        [
+          "`_id`",
+          "`ObjectId`",
+          "",
+          "Primary key"
+        ],
+        [
+          "`key`",
+          "`string`",
+          "",
+          "Unique slug, e.g. company"
+        ],
+        [
+          "`name`",
+          "`string`",
+          "",
+          "Display name"
+        ],
+        [
+          "`description`",
+          "`text`",
+          "",
+          "Optional"
+        ],
+        [
+          "`systemSeeded`",
+          "`boolean`",
+          "",
+          "true in v1"
+        ],
+        [
+          "`sortOrder`",
+          "`number`",
+          "",
+          "Display order"
+        ]
+      ]
+    },
+    {
+      "toc": false,
+      "nav": false,
+      "type": "code",
+      "filename": "organizationTypes (seed records)",
+      "language": "json",
+      "code": "[\n  { \"_id\": { \"$oid\": \"6763f1a2b4c8d9e0f1a2c001\" }, \"key\": \"company\", \"name\": \"Company\", \"systemSeeded\": true, \"sortOrder\": 1 },\n  { \"_id\": { \"$oid\": \"6763f1a2b4c8d9e0f1a2c002\" }, \"key\": \"church\", \"name\": \"Church\", \"systemSeeded\": true, \"sortOrder\": 2 },\n  { \"_id\": { \"$oid\": \"6763f1a2b4c8d9e0f1a2c003\" }, \"key\": \"school\", \"name\": \"School\", \"systemSeeded\": true, \"sortOrder\": 3 },\n  { \"_id\": { \"$oid\": \"6763f1a2b4c8d9e0f1a2c004\" }, \"key\": \"school_district\", \"name\": \"School district\", \"systemSeeded\": true, \"sortOrder\": 4 },\n  { \"_id\": { \"$oid\": \"6763f1a2b4c8d9e0f1a2c005\" }, \"key\": \"government_agency\", \"name\": \"Government agency\", \"systemSeeded\": true, \"sortOrder\": 5 },\n  { \"_id\": { \"$oid\": \"6763f1a2b4c8d9e0f1a2c006\" }, \"key\": \"nonprofit\", \"name\": \"Nonprofit\", \"systemSeeded\": true, \"sortOrder\": 6 }\n]"
+    },
+    {
+      "toc": false,
+      "nav": false,
+      "type": "text",
+      "id": "schema-dealParticipantRoles",
+      "eyebrow": "Catalogs",
+      "title": "`dealParticipantRoles`",
+      "paragraphs": [
+        "Seeded buying roles on a deal. Read-only in v1."
+      ]
+    },
+    {
+      "toc": false,
+      "nav": false,
+      "type": "table",
+      "columns": [
+        "Field",
+        "Type",
+        "References",
+        "Rule"
+      ],
+      "rows": [
+        [
+          "`_id`",
+          "`ObjectId`",
+          "",
+          "Primary key"
+        ],
+        [
+          "`key`",
+          "`string`",
+          "",
+          "Unique slug, e.g. decision_maker"
+        ],
+        [
+          "`name`",
+          "`string`",
+          "",
+          "Display name"
+        ],
+        [
+          "`description`",
+          "`text`",
+          "",
+          "Optional"
+        ],
+        [
+          "`systemSeeded`",
+          "`boolean`",
+          "",
+          "true in v1"
+        ],
+        [
+          "`sortOrder`",
+          "`number`",
+          "",
+          "Display order"
+        ]
+      ]
+    },
+    {
+      "toc": false,
+      "nav": false,
+      "type": "code",
+      "filename": "dealParticipantRoles (seed records)",
+      "language": "json",
+      "code": "[\n  { \"_id\": { \"$oid\": \"6763f1a2b4c8d9e0f1a2c201\" }, \"key\": \"decision_maker\", \"name\": \"Decision maker\", \"systemSeeded\": true, \"sortOrder\": 1 },\n  { \"_id\": { \"$oid\": \"6763f1a2b4c8d9e0f1a2c202\" }, \"key\": \"approver\", \"name\": \"Approver\", \"systemSeeded\": true, \"sortOrder\": 2 },\n  { \"_id\": { \"$oid\": \"6763f1a2b4c8d9e0f1a2c203\" }, \"key\": \"evaluator\", \"name\": \"Evaluator\", \"systemSeeded\": true, \"sortOrder\": 3 },\n  { \"_id\": { \"$oid\": \"6763f1a2b4c8d9e0f1a2c204\" }, \"key\": \"champion\", \"name\": \"Champion\", \"systemSeeded\": true, \"sortOrder\": 4 },\n  { \"_id\": { \"$oid\": \"6763f1a2b4c8d9e0f1a2c205\" }, \"key\": \"influencer\", \"name\": \"Influencer\", \"systemSeeded\": true, \"sortOrder\": 5 },\n  { \"_id\": { \"$oid\": \"6763f1a2b4c8d9e0f1a2c206\" }, \"key\": \"billing_contact\", \"name\": \"Billing contact\", \"systemSeeded\": true, \"sortOrder\": 6 }\n]"
+    },
+    {
+      "toc": false,
+      "nav": false,
+      "type": "text",
+      "id": "schema-leadStatuses",
+      "eyebrow": "Catalogs",
+      "title": "`leadStatuses`",
+      "paragraphs": [
+        "Existing lead status catalog, kept and admin-editable in v1."
+      ]
+    },
+    {
+      "toc": false,
+      "nav": false,
+      "type": "table",
+      "columns": [
+        "Field",
+        "Type",
+        "References",
+        "Rule"
+      ],
+      "rows": [
+        [
+          "`_id`",
+          "`ObjectId`",
+          "",
+          "Primary key; existing IDs kept"
+        ],
+        [
+          "`key`",
+          "`string`",
+          "",
+          "Unique slug"
+        ],
+        [
+          "`name`",
+          "`string`",
+          "",
+          "Display name"
+        ],
+        [
+          "`isOpen`",
+          "`boolean`",
+          "",
+          "Counts as an open lead for reuse"
+        ],
+        [
+          "`isQualified`",
+          "`boolean`",
+          "",
+          "Qualification outcome"
+        ],
+        [
+          "`isDisqualified`",
+          "`boolean`",
+          "",
+          "Disqualification outcome"
+        ],
+        [
+          "`defaultOnSave`",
+          "`boolean`",
+          "",
+          "Existing field"
+        ],
+        [
+          "`sortOrder`",
+          "`number`",
+          "",
+          "Display order"
+        ]
+      ]
+    },
+    {
+      "toc": false,
+      "nav": false,
+      "type": "code",
+      "filename": "leadStatuses (seed records)",
+      "language": "json",
+      "code": "[\n  { \"_id\": { \"$oid\": \"6763f1a2b4c8d9e0f1a2c302\" }, \"key\": \"new\", \"name\": \"New\", \"isOpen\": true, \"isQualified\": false, \"isDisqualified\": false },\n  { \"_id\": { \"$oid\": \"6763f1a2b4c8d9e0f1a2c303\" }, \"key\": \"contacted\", \"name\": \"Contacted\", \"isOpen\": true, \"isQualified\": false, \"isDisqualified\": false },\n  { \"_id\": { \"$oid\": \"6763f1a2b4c8d9e0f1a2c304\" }, \"key\": \"qualified\", \"name\": \"Qualified\", \"isOpen\": false, \"isQualified\": true, \"isDisqualified\": false },\n  { \"_id\": { \"$oid\": \"6763f1a2b4c8d9e0f1a2c305\" }, \"key\": \"disqualified\", \"name\": \"Disqualified\", \"isOpen\": false, \"isQualified\": false, \"isDisqualified\": true }\n]"
+    },
+    {
+      "toc": false,
+      "nav": false,
+      "type": "text",
+      "id": "schema-leadSources",
+      "eyebrow": "Catalogs",
+      "title": "`leadSources`",
+      "paragraphs": [
+        "Existing lead source catalog, kept and admin-editable in v1. Also used by inquiries."
+      ]
+    },
+    {
+      "toc": false,
+      "nav": false,
+      "type": "table",
+      "columns": [
+        "Field",
+        "Type",
+        "References",
+        "Rule"
+      ],
+      "rows": [
+        [
+          "`_id`",
+          "`ObjectId`",
+          "",
+          "Primary key; existing IDs kept"
+        ],
+        [
+          "`key`",
+          "`string`",
+          "",
+          "Unique slug"
+        ],
+        [
+          "`name`",
+          "`string`",
+          "",
+          "Display name"
+        ],
+        [
+          "`description`",
+          "`text`",
+          "",
+          "Optional"
+        ],
+        [
+          "`sortOrder`",
+          "`number`",
+          "",
+          "Display order"
+        ]
+      ]
+    },
+    {
+      "toc": false,
+      "nav": false,
+      "type": "code",
+      "filename": "leadSources (seed records)",
+      "language": "json",
+      "code": "[\n  { \"_id\": { \"$oid\": \"6763f1a2b4c8d9e0f1a2c301\" }, \"key\": \"website_form\", \"name\": \"Website form\", \"sortOrder\": 1 },\n  { \"_id\": { \"$oid\": \"6763f1a2b4c8d9e0f1a2c306\" }, \"key\": \"referral\", \"name\": \"Referral\", \"sortOrder\": 2 },\n  { \"_id\": { \"$oid\": \"6763f1a2b4c8d9e0f1a2c307\" }, \"key\": \"import\", \"name\": \"Import\", \"sortOrder\": 3 }\n]"
+    },
+    {
+      "toc": false,
+      "nav": false,
+      "type": "text",
+      "id": "schema-opportunityStages",
+      "eyebrow": "Catalogs",
+      "title": "`opportunityStages`",
+      "paragraphs": [
+        "Deal stages per pipeline. This is today's opportunityStatuses collection under the target name; IDs and pipeline links are kept. Admin-editable in v1."
+      ]
+    },
+    {
+      "toc": false,
+      "nav": false,
+      "type": "table",
+      "columns": [
+        "Field",
+        "Type",
+        "References",
+        "Rule"
+      ],
+      "rows": [
+        [
+          "`_id`",
+          "`ObjectId`",
+          "",
+          "Primary key; existing IDs kept"
+        ],
+        [
+          "`key`",
+          "`string`",
+          "",
+          "Unique slug, e.g. closed_won"
+        ],
+        [
+          "`name`",
+          "`string`",
+          "",
+          "Display name"
+        ],
+        [
+          "`pipeline`",
+          "`ObjectId`",
+          "`salesPipelines`",
+          "Existing pipeline link"
+        ],
+        [
+          "`stageOutcome`",
+          "`string`",
+          "",
+          "open, won or lost"
+        ],
+        [
+          "`probability`",
+          "`number`",
+          "",
+          "Existing field"
+        ],
+        [
+          "`sortOrder`",
+          "`number`",
+          "",
+          "Stage order"
+        ]
+      ]
+    },
+    {
+      "toc": false,
+      "nav": false,
+      "type": "code",
+      "filename": "opportunityStages (seed records)",
+      "language": "json",
+      "code": "[\n  { \"_id\": { \"$oid\": \"6763f1a2b4c8d9e0f1a2c402\" }, \"key\": \"discovery\", \"name\": \"Discovery\", \"pipeline\": { \"$oid\": \"6763f1a2b4c8d9e0f1a2c401\" }, \"stageOutcome\": \"open\", \"probability\": 20, \"sortOrder\": 1 },\n  { \"_id\": { \"$oid\": \"6763f1a2b4c8d9e0f1a2c403\" }, \"key\": \"proposal\", \"name\": \"Proposal\", \"pipeline\": { \"$oid\": \"6763f1a2b4c8d9e0f1a2c401\" }, \"stageOutcome\": \"open\", \"probability\": 50, \"sortOrder\": 2 },\n  { \"_id\": { \"$oid\": \"6763f1a2b4c8d9e0f1a2c404\" }, \"key\": \"closed_won\", \"name\": \"Closed won\", \"pipeline\": { \"$oid\": \"6763f1a2b4c8d9e0f1a2c401\" }, \"stageOutcome\": \"won\", \"probability\": 100, \"sortOrder\": 5 }\n]"
+    },
+    {
+      "type": "table",
+      "id": "rules",
+      "eyebrow": "Rules",
+      "title": "Core operational rules and invariants",
+      "text": "Primary affiliation and read projections",
+      "columns": [
+        "Projection",
+        "Source",
+        "Rule",
+        "Rebuilt when"
+      ],
+      "rows": [
+        [
+          "`people.primaryEmail`",
+          "`contactPoints`",
+          "Active primary email for the person; else the newest active, deliverable email",
+          "Contact point created, edited, retired or primary changed; merge"
+        ],
+        [
+          "`people.primaryPhone`",
+          "`contactPoints`",
+          "Active primary phone or mobile; else the newest active phone",
+          "Same as primaryEmail"
+        ],
+        [
+          "`people.primaryOrgId`",
+          "`personOrganizationAffiliations`",
+          "Current primary affiliation's organization (rule below)",
+          "Affiliation created, edited, ended or deleted; merge"
+        ],
+        [
+          "`people.primaryTitle`",
+          "`personOrganizationAffiliations`",
+          "Title on the same current primary affiliation",
+          "Same as primaryOrgId"
+        ]
+      ]
+    },
+    {
+      "toc": false,
+      "nav": false,
+      "type": "text",
+      "paragraphs": [
+        "Current means `startedAt` is null or not after now, and `endedAt` is null or after now. The current primary affiliation is chosen in this order:"
+      ]
+    },
+    {
+      "toc": false,
+      "nav": false,
+      "type": "list",
+      "style": "number",
+      "items": [
+        "If exactly one current affiliation has `isPrimary = true`, use it.",
+        "Otherwise prefer current employment over membership, volunteering and other types.",
+        "Then the affiliation with the latest `startedAt`; unknown start dates sort last.",
+        "Then the lowest `_id`, so the result is deterministic.",
+        "If no affiliation is current, both projections are null and the person appears in the Unaffiliated view."
+      ]
+    },
+    {
+      "toc": false,
+      "nav": false,
+      "type": "text",
+      "paragraphs": [
+        "Projections are read caches only. They are rebuilt from source records and never edited directly."
+      ]
+    },
+    {
+      "toc": false,
+      "nav": false,
+      "type": "table",
+      "id": "dedup",
+      "title": "Dedup, matching and reversible merge",
+      "columns": [
+        "Signal",
+        "Outcome",
+        "Notes"
+      ],
+      "rows": [
+        [
+          "Same `integrationId + objectType + externalId` in `sourceIdMappings`",
+          "Deterministic match",
+          "Reimport updates the mapped record"
+        ],
+        [
+          "Same normalized personal email, not a shared inbox",
+          "Deterministic match",
+          "Only when exactly one active person holds it"
+        ],
+        [
+          "Email flagged `isSharedInbox`",
+          "Never auto-matches",
+          "e.g. info@ or office@; kept as evidence only"
+        ],
+        [
+          "Same phone plus same last name",
+          "Review queue",
+          "Numbers can be recycled or shared"
+        ],
+        [
+          "Same name plus same current organization or domain",
+          "Review queue",
+          "Domain is a clue, not an identity"
+        ],
+        [
+          "Same name only",
+          "No match",
+          "Creates a separate person"
+        ]
+      ]
+    },
+    {
+      "toc": false,
+      "nav": false,
+      "type": "list",
+      "style": "bullet",
+      "items": [
+        "Survivorship: the older `_id` survives by default; an admin can pick the other. Empty fields fill from the other record, and conflicting values go to review.",
+        "Contact points, affiliations, relationships, leads, deal participants, inquiries and source mappings move to the survivor; duplicates collapse by normalized value or pair.",
+        "The merged record stays, with `mergedIntoId` pointing to the survivor, so old IDs and links keep resolving.",
+        "`mergeRecords` stores both before-images and every moved reference, which makes undo exact.",
+        "Undo restores both records and their references, clears `mergedIntoId`, and is refused if the survivor was merged again later.",
+        "Consent is never loosened by a merge: an opt-out or suppression on either record stays in force.",
+        "A retried import cannot recreate a merged record, because its source mapping points to the survivor."
+      ]
+    },
+    {
+      "toc": false,
+      "nav": false,
+      "type": "steps",
+      "id": "intake",
+      "title": "Intake, lead and opportunity flow",
+      "items": [
+        {
+          "title": "Log the inquiry",
+          "detail": "Every form fill, import event or source event writes one `inquiries` record with the raw payload. A repeated `externalEventId` is ignored."
+        },
+        {
+          "title": "Resolve identity",
+          "detail": "Match the submitter with the dedup rules. If matched or new, create or reuse the person; if unresolved or anonymous, hold the inquiry as unresolved in the Raw inbound view."
+        },
+        {
+          "title": "Find an open lead",
+          "detail": "Look for an open lead with the same person or organization, product and `motionKey`."
+        },
+        {
+          "title": "Attach or open",
+          "detail": "If one exists, attach the inquiry to it and increase `inquiryCount`. Otherwise open one lead for that motion."
+        },
+        {
+          "title": "Qualify",
+          "detail": "A qualified lead can open one opportunity, linked by `originLeadId`. Several contributing leads are listed in `contributingLeadIds`."
+        },
+        {
+          "title": "Bypass",
+          "detail": "Direct deals are created without a lead (`entryPath = direct`). Self-service checkout never creates a lead (`entryPath = self_service`)."
+        }
+      ]
+    },
+    {
+      "toc": false,
+      "nav": false,
+      "type": "text",
+      "paragraphs": [
+        "Five form fills from three people for one purchase give five inquiries, three people, one lead per motion and one deal in the forecast."
+      ]
+    },
+    {
+      "toc": false,
+      "nav": false,
+      "type": "list",
+      "id": "authz",
+      "title": "Centralized authorization",
+      "style": "bullet",
+      "items": [
+        "One authorization service decides every read and write, using the caller's tenant membership and role.",
+        "Creating or editing a link checks permission on the link and read access to both endpoints.",
+        "A link is shown only if the viewer can read both endpoints; otherwise it is hidden, not partially shown.",
+        "Counts, related lists, autocomplete, search, exports and AI retrieval use the same filter, so hidden records do not leak through totals.",
+        "Sensitive fields, such as consent details, are filtered per field.",
+        "Reps cannot hard delete people or organizations, and cannot clear suppression or consent set by the system."
+      ]
+    },
+    {
+      "toc": false,
+      "nav": false,
+      "type": "table",
+      "id": "bitemporal",
+      "title": "Selective bitemporal rules",
+      "columns": [
+        "Collection",
+        "effectiveAt",
+        "recordedAt",
+        "Use"
+      ],
+      "rows": [
+        [
+          "`personOrganizationAffiliations`",
+          "When the tie started, ended or changed",
+          "When the change was entered",
+          "Backdated job changes; reproduce earlier reports"
+        ],
+        [
+          "`mergeRecords`",
+          "When the merge or undo took effect",
+          "When it was written",
+          "Audit and undo"
+        ],
+        [
+          "`stageTransitions`",
+          "When the stage change happened",
+          "When it was written",
+          "Funnel and velocity history, backdated corrections"
+        ],
+        [
+          "All other collections",
+          "—",
+          "—",
+          "Standard Hydrogen audit fields only"
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "id": "migration",
+      "eyebrow": "Migration",
+      "title": "Migration plan from dev",
+      "text": "Based on thefuturebegins/enterprise `dev` at `1841dcfb`, read on Dec 20, 2026.",
+      "columns": [
+        "Current (dev)",
+        "Target",
+        "Mapping",
+        "IDs"
+      ],
+      "rows": [
+        [
+          "`contacts.json`",
+          "people + contactPoints + personOrganizationAffiliations",
+          "Profile fields move to people. email, phone and mobile become contactPoints. The single account link becomes one affiliation with title.",
+          "contacts._id kept as people._id"
+        ],
+        [
+          "`leads.json`",
+          "people + leads (+ inquiries for imports)",
+          "A lead already promoted (convertedContact) maps to that person. Other leads match by email or create a person. Qualification fields stay on the lead as personId.",
+          "leads._id kept; new person gets a new _id"
+        ],
+        [
+          "`accounts.json`",
+          "organizations",
+          "Kept as the organization record; account parent becomes parentOrganizationId; organizationType maps to organizationTypes.",
+          "accounts._id kept"
+        ],
+        [
+          "`opportunities.json`",
+          "opportunities + dealParticipants",
+          "account becomes buyerOrganizationId; primaryContact becomes a primary dealParticipant; partnerContact becomes a participant.",
+          "opportunities._id kept"
+        ],
+        [
+          "`salesActivities.json`",
+          "salesActivities (repointed)",
+          "contact and lead references resolve to people; add people links for attendees.",
+          "Activity IDs kept"
+        ],
+        [
+          "`person-lifecycle-operations.ts`",
+          "Lead qualification flow",
+          "Promote and convert (copying between leads and contacts) are replaced by linking a lead to its person.",
+          "—"
+        ],
+        [
+          "`contactSuppression.json`",
+          "contactPoints suppression",
+          "Hashed suppressions map to the matching normalized endpoint; consent checks read contactPoints.",
+          "—"
+        ],
+        [
+          "`socialContactIdentities.json`",
+          "sourceIdMappings (+ contactPoints)",
+          "platform and externalUserId become integration mappings to the person; handles can also be social contactPoints.",
+          "—"
+        ],
+        [
+          "`opportunityStatuses.json`",
+          "opportunityStages",
+          "Renamed in the target model; stage history starts in stageTransitions.",
+          "IDs kept"
+        ]
+      ]
+    },
+    {
+      "toc": false,
+      "nav": false,
+      "type": "steps",
+      "title": "Rollout phases",
+      "items": [
+        {
+          "title": "1 · Schema and catalogs",
+          "detail": "Create the new collections, seed `organizationTypes`, `relationshipTypes` and `dealParticipantRoles` as read-only, add the projection fields, and add indexes: unique source mapping, one active primary contact point per owner and channel, one active primary participant per deal."
+        },
+        {
+          "title": "2 · Backfill and dual-read",
+          "detail": "Backfill `people`, `contactPoints`, affiliations and participants idempotently. Compatibility views expose contacts and leads in their old shapes, so existing screens, imports and reports keep working."
+        },
+        {
+          "title": "3 · UI and lifecycle cutover",
+          "detail": "Switch Contacts, Leads and deal screens to the new model. Intake writes `inquiries` and applies the lead reuse rule. Stage changes write `stageTransitions`."
+        },
+        {
+          "title": "4 · Deprecate copy-promote",
+          "detail": "Retire promote and convert copying, remove the compatibility views after consumers move, and drop duplicated identity fields from leads."
+        }
+      ]
+    },
+    {
+      "toc": false,
+      "nav": false,
+      "type": "list",
+      "title": "Acceptance criteria",
+      "style": "bullet",
+      "items": [
+        "Every existing contact, lead, account and opportunity `_id` still resolves to the same record after migration.",
+        "A person with two organizations has one `people` record and two affiliations; lists show the deterministic primary affiliation.",
+        "Two contacts sharing a shared inbox stay separate people after import.",
+        "Merging two people and undoing the merge restores both records and all their links.",
+        "Three repeat inquiries for the same motion produce one open lead and three inquiries.",
+        "A direct deal and a self-service purchase create no lead.",
+        "A deal keeps each participant's role and the affiliation snapshot after the person changes jobs.",
+        "A rep cannot edit `organizationTypes`, `relationshipTypes` or `dealParticipantRoles`, and cannot hard delete people or organizations.",
+        "Counts, search, exports and AI answers never reveal a record the viewer cannot read.",
+        "Existing screens and reports return the same results during dual-read as before migration."
       ]
     }
   ]
