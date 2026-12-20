@@ -615,7 +615,7 @@
           "`key`",
           "`string`",
           "",
-          "Unique slug, e.g. jordan_lee_acme"
+          "Unique slug, e.g. jordanLeeAcme"
         ],
         [
           "`firstName`",
@@ -727,7 +727,7 @@
       "type": "code",
       "filename": "people (example record)",
       "language": "json",
-      "code": "{\n  \"_id\": { \"$oid\": \"6763f1a2b4c8d9e0f1a2b301\" },\n  \"key\": \"jordan_lee\",\n  \"firstName\": \"Jordan\",\n  \"lastName\": \"Lee\",\n  \"fullName\": \"Jordan Lee\",\n  \"owner\": { \"$oid\": \"6763f1a2b4c8d9e0f1a2b3a1\" },\n  \"status\": { \"$oid\": \"6763f1a2b4c8d9e0f1a2b3a2\" },\n  \"primaryEmail\": \"jordan.lee@acme.example\",\n  \"primaryPhone\": \"+1 415 555 0142\",\n  \"primaryOrgId\": { \"$oid\": \"6763f1a2b4c8d9e0f1a2b401\" },\n  \"primaryTitle\": \"CFO\",\n  \"mergedIntoId\": null,\n  \"createdByDate\": { \"$date\": \"2026-12-01T09:12:00Z\" },\n  \"updatedByDate\": { \"$date\": \"2026-12-18T15:40:00Z\" }\n}"
+      "code": "{\n  \"_id\": { \"$oid\": \"6763f1a2b4c8d9e0f1a2b301\" },\n  \"key\": \"jordanLee\",\n  \"firstName\": \"Jordan\",\n  \"lastName\": \"Lee\",\n  \"fullName\": \"Jordan Lee\",\n  \"owner\": { \"$oid\": \"6763f1a2b4c8d9e0f1a2b3a1\" },\n  \"status\": { \"$oid\": \"6763f1a2b4c8d9e0f1a2b3a2\" },\n  \"primaryEmail\": \"jordan.lee@acme.example\",\n  \"primaryPhone\": \"+1 415 555 0142\",\n  \"primaryOrgId\": { \"$oid\": \"6763f1a2b4c8d9e0f1a2b401\" },\n  \"primaryTitle\": \"CFO\",\n  \"mergedIntoId\": null,\n  \"createdByDate\": { \"$date\": \"2026-12-01T09:12:00Z\" },\n  \"updatedByDate\": { \"$date\": \"2026-12-18T15:40:00Z\" }\n}"
     },
     {
       "toc": false,
@@ -833,7 +833,7 @@
           "`consentStatus`",
           "`string`",
           "",
-          "unknown, opted_in, opted_out"
+          "unknown, optedIn, optedOut"
         ],
         [
           "`suppressed`",
@@ -885,7 +885,7 @@
       "type": "code",
       "filename": "contactPoints (example record)",
       "language": "json",
-      "code": "{\n  \"_id\": { \"$oid\": \"6763f1a2b4c8d9e0f1a2b501\" },\n  \"key\": \"jordan_lee_email_work\",\n  \"ownerType\": \"person\",\n  \"ownerId\": { \"$oid\": \"6763f1a2b4c8d9e0f1a2b301\" },\n  \"channel\": \"email\",\n  \"value\": \"Jordan.Lee@Acme.example\",\n  \"normalizedValue\": \"jordan.lee@acme.example\",\n  \"label\": \"work\",\n  \"isPrimary\": true,\n  \"isSharedInbox\": false,\n  \"validFrom\": { \"$date\": \"2025-02-03T00:00:00Z\" },\n  \"validTo\": null,\n  \"deliverabilityStatus\": \"valid\",\n  \"consentStatus\": \"opted_in\",\n  \"suppressed\": false\n}"
+      "code": "{\n  \"_id\": { \"$oid\": \"6763f1a2b4c8d9e0f1a2b501\" },\n  \"key\": \"jordanLeeEmailWork\",\n  \"ownerType\": \"person\",\n  \"ownerId\": { \"$oid\": \"6763f1a2b4c8d9e0f1a2b301\" },\n  \"channel\": \"email\",\n  \"value\": \"Jordan.Lee@Acme.example\",\n  \"normalizedValue\": \"jordan.lee@acme.example\",\n  \"label\": \"work\",\n  \"isPrimary\": true,\n  \"isSharedInbox\": false,\n  \"validFrom\": { \"$date\": \"2025-02-03T00:00:00Z\" },\n  \"validTo\": null,\n  \"deliverabilityStatus\": \"valid\",\n  \"consentStatus\": \"optedIn\",\n  \"suppressed\": false\n}"
     },
     {
       "toc": false,
@@ -919,7 +919,7 @@
           "`key`",
           "`string`",
           "",
-          "Unique slug, e.g. acme_inc"
+          "Unique slug, e.g. acmeInc"
         ],
         [
           "`name`",
@@ -1013,7 +1013,7 @@
       "type": "code",
       "filename": "organizations (example record)",
       "language": "json",
-      "code": "{\n  \"_id\": { \"$oid\": \"6763f1a2b4c8d9e0f1a2b401\" },\n  \"key\": \"acme_inc\",\n  \"name\": \"Acme Inc.\",\n  \"legalName\": \"Acme Incorporated\",\n  \"organizationTypeId\": { \"$oid\": \"6763f1a2b4c8d9e0f1a2c001\" },\n  \"parentOrganizationId\": null,\n  \"websiteUrl\": \"https://acme.example\",\n  \"domain\": \"acme.example\",\n  \"owner\": { \"$oid\": \"6763f1a2b4c8d9e0f1a2b3a1\" },\n  \"mergedIntoId\": null\n}"
+      "code": "{\n  \"_id\": { \"$oid\": \"6763f1a2b4c8d9e0f1a2b401\" },\n  \"key\": \"acmeInc\",\n  \"name\": \"Acme Inc.\",\n  \"legalName\": \"Acme Incorporated\",\n  \"organizationTypeId\": { \"$oid\": \"6763f1a2b4c8d9e0f1a2c001\" },\n  \"parentOrganizationId\": null,\n  \"websiteUrl\": \"https://acme.example\",\n  \"domain\": \"acme.example\",\n  \"owner\": { \"$oid\": \"6763f1a2b4c8d9e0f1a2b3a1\" },\n  \"mergedIntoId\": null\n}"
     },
     {
       "toc": false,
@@ -1141,7 +1141,7 @@
       "type": "code",
       "filename": "personOrganizationAffiliations (example record)",
       "language": "json",
-      "code": "{\n  \"_id\": { \"$oid\": \"6763f1a2b4c8d9e0f1a2b601\" },\n  \"key\": \"jordan_lee_acme_employment_2025\",\n  \"personId\": { \"$oid\": \"6763f1a2b4c8d9e0f1a2b301\" },\n  \"organizationId\": { \"$oid\": \"6763f1a2b4c8d9e0f1a2b401\" },\n  \"relationshipTypeId\": { \"$oid\": \"6763f1a2b4c8d9e0f1a2c101\" },\n  \"title\": \"CFO\",\n  \"department\": \"Finance\",\n  \"isPrimary\": true,\n  \"startedAt\": { \"$date\": \"2025-02-03T00:00:00Z\" },\n  \"endedAt\": null,\n  \"effectiveAt\": { \"$date\": \"2025-02-03T00:00:00Z\" },\n  \"recordedAt\": { \"$date\": \"2025-02-05T10:00:00Z\" }\n}"
+      "code": "{\n  \"_id\": { \"$oid\": \"6763f1a2b4c8d9e0f1a2b601\" },\n  \"key\": \"jordanLeeAcmeEmployment2025\",\n  \"personId\": { \"$oid\": \"6763f1a2b4c8d9e0f1a2b301\" },\n  \"organizationId\": { \"$oid\": \"6763f1a2b4c8d9e0f1a2b401\" },\n  \"relationshipTypeId\": { \"$oid\": \"6763f1a2b4c8d9e0f1a2c101\" },\n  \"title\": \"CFO\",\n  \"department\": \"Finance\",\n  \"isPrimary\": true,\n  \"startedAt\": { \"$date\": \"2025-02-03T00:00:00Z\" },\n  \"endedAt\": null,\n  \"effectiveAt\": { \"$date\": \"2025-02-03T00:00:00Z\" },\n  \"recordedAt\": { \"$date\": \"2025-02-05T10:00:00Z\" }\n}"
     },
     {
       "toc": false,
@@ -1239,7 +1239,7 @@
       "type": "code",
       "filename": "organizationRelationships (example record)",
       "language": "json",
-      "code": "{\n  \"_id\": { \"$oid\": \"6763f1a2b4c8d9e0f1a2b701\" },\n  \"key\": \"grace_school_grace_church_campus\",\n  \"sourceOrganizationId\": { \"$oid\": \"6763f1a2b4c8d9e0f1a2b402\" },\n  \"targetOrganizationId\": { \"$oid\": \"6763f1a2b4c8d9e0f1a2b403\" },\n  \"relationshipTypeId\": { \"$oid\": \"6763f1a2b4c8d9e0f1a2c103\" },\n  \"startedAt\": { \"$date\": \"2019-08-01T00:00:00Z\" },\n  \"endedAt\": null\n}"
+      "code": "{\n  \"_id\": { \"$oid\": \"6763f1a2b4c8d9e0f1a2b701\" },\n  \"key\": \"graceSchoolGraceChurchCampus\",\n  \"sourceOrganizationId\": { \"$oid\": \"6763f1a2b4c8d9e0f1a2b402\" },\n  \"targetOrganizationId\": { \"$oid\": \"6763f1a2b4c8d9e0f1a2b403\" },\n  \"relationshipTypeId\": { \"$oid\": \"6763f1a2b4c8d9e0f1a2c103\" },\n  \"startedAt\": { \"$date\": \"2019-08-01T00:00:00Z\" },\n  \"endedAt\": null\n}"
     },
     {
       "toc": false,
@@ -1337,7 +1337,7 @@
       "type": "code",
       "filename": "personRelationships (example record)",
       "language": "json",
-      "code": "{\n  \"_id\": { \"$oid\": \"6763f1a2b4c8d9e0f1a2b801\" },\n  \"key\": \"alex_rivera_sam_rivera_spouse\",\n  \"sourcePersonId\": { \"$oid\": \"6763f1a2b4c8d9e0f1a2b302\" },\n  \"targetPersonId\": { \"$oid\": \"6763f1a2b4c8d9e0f1a2b303\" },\n  \"relationshipTypeId\": { \"$oid\": \"6763f1a2b4c8d9e0f1a2c104\" },\n  \"startedAt\": null,\n  \"endedAt\": null\n}"
+      "code": "{\n  \"_id\": { \"$oid\": \"6763f1a2b4c8d9e0f1a2b801\" },\n  \"key\": \"alexRiveraSamRiveraSpouse\",\n  \"sourcePersonId\": { \"$oid\": \"6763f1a2b4c8d9e0f1a2b302\" },\n  \"targetPersonId\": { \"$oid\": \"6763f1a2b4c8d9e0f1a2b303\" },\n  \"relationshipTypeId\": { \"$oid\": \"6763f1a2b4c8d9e0f1a2c104\" },\n  \"startedAt\": null,\n  \"endedAt\": null\n}"
     },
     {
       "toc": false,
@@ -1441,7 +1441,7 @@
       "type": "code",
       "filename": "relationshipTypes (seed records)",
       "language": "json",
-      "code": "[\n  { \"_id\": { \"$oid\": \"6763f1a2b4c8d9e0f1a2c101\" }, \"key\": \"employment\", \"name\": \"Employment\", \"appliesTo\": \"personOrganizationAffiliations\", \"sourceEntity\": \"person\", \"targetEntity\": \"organization\", \"forwardLabel\": \"Employee\", \"inverseLabel\": \"Employer\", \"isSymmetric\": false, \"allowsCycles\": true, \"systemSeeded\": true },\n  { \"_id\": { \"$oid\": \"6763f1a2b4c8d9e0f1a2c102\" }, \"key\": \"membership\", \"name\": \"Membership\", \"appliesTo\": \"personOrganizationAffiliations\", \"sourceEntity\": \"person\", \"targetEntity\": \"organization\", \"forwardLabel\": \"Member\", \"inverseLabel\": \"Has member\", \"isSymmetric\": false, \"allowsCycles\": true, \"systemSeeded\": true },\n  { \"_id\": { \"$oid\": \"6763f1a2b4c8d9e0f1a2c103\" }, \"key\": \"parent_subsidiary\", \"name\": \"Parent / subsidiary\", \"appliesTo\": \"organizationRelationships\", \"sourceEntity\": \"organization\", \"targetEntity\": \"organization\", \"forwardLabel\": \"Subsidiary of\", \"inverseLabel\": \"Parent of\", \"isSymmetric\": false, \"allowsCycles\": false, \"systemSeeded\": true },\n  { \"_id\": { \"$oid\": \"6763f1a2b4c8d9e0f1a2c104\" }, \"key\": \"spouse\", \"name\": \"Spouse\", \"appliesTo\": \"personRelationships\", \"sourceEntity\": \"person\", \"targetEntity\": \"person\", \"forwardLabel\": \"Spouse\", \"inverseLabel\": \"Spouse\", \"isSymmetric\": true, \"allowsCycles\": true, \"systemSeeded\": true }\n]"
+      "code": "[\n  { \"_id\": { \"$oid\": \"6763f1a2b4c8d9e0f1a2c101\" }, \"key\": \"employment\", \"name\": \"Employment\", \"appliesTo\": \"personOrganizationAffiliations\", \"sourceEntity\": \"person\", \"targetEntity\": \"organization\", \"forwardLabel\": \"Employee\", \"inverseLabel\": \"Employer\", \"isSymmetric\": false, \"allowsCycles\": true, \"systemSeeded\": true },\n  { \"_id\": { \"$oid\": \"6763f1a2b4c8d9e0f1a2c102\" }, \"key\": \"membership\", \"name\": \"Membership\", \"appliesTo\": \"personOrganizationAffiliations\", \"sourceEntity\": \"person\", \"targetEntity\": \"organization\", \"forwardLabel\": \"Member\", \"inverseLabel\": \"Has member\", \"isSymmetric\": false, \"allowsCycles\": true, \"systemSeeded\": true },\n  { \"_id\": { \"$oid\": \"6763f1a2b4c8d9e0f1a2c103\" }, \"key\": \"parentSubsidiary\", \"name\": \"Parent / subsidiary\", \"appliesTo\": \"organizationRelationships\", \"sourceEntity\": \"organization\", \"targetEntity\": \"organization\", \"forwardLabel\": \"Subsidiary of\", \"inverseLabel\": \"Parent of\", \"isSymmetric\": false, \"allowsCycles\": false, \"systemSeeded\": true },\n  { \"_id\": { \"$oid\": \"6763f1a2b4c8d9e0f1a2c104\" }, \"key\": \"spouse\", \"name\": \"Spouse\", \"appliesTo\": \"personRelationships\", \"sourceEntity\": \"person\", \"targetEntity\": \"person\", \"forwardLabel\": \"Spouse\", \"inverseLabel\": \"Spouse\", \"isSymmetric\": true, \"allowsCycles\": true, \"systemSeeded\": true }\n]"
     },
     {
       "toc": false,
@@ -1535,7 +1535,7 @@
           "`motionKey`",
           "`string`",
           "",
-          "Qualification motion, e.g. crm_new_business"
+          "Qualification motion, e.g. crmNewBusiness"
         ],
         [
           "`leadId`",
@@ -1547,7 +1547,7 @@
           "`resolution`",
           "`string`",
           "",
-          "unresolved, attached, opened_lead, bypassed"
+          "unresolved, attached, openedLead, bypassed"
         ],
         [
           "`archived`",
@@ -1587,7 +1587,7 @@
       "type": "code",
       "filename": "inquiries (example record)",
       "language": "json",
-      "code": "{\n  \"_id\": { \"$oid\": \"6763f1a2b4c8d9e0f1a2b901\" },\n  \"key\": \"inq_2026_12_18_0007\",\n  \"receivedAt\": { \"$date\": \"2026-12-18T14:02:11Z\" },\n  \"sourceId\": { \"$oid\": \"6763f1a2b4c8d9e0f1a2c301\" },\n  \"channel\": \"form\",\n  \"externalEventId\": \"form_9f2c71\",\n  \"submittedEmail\": \"jordan.lee@acme.example\",\n  \"personId\": { \"$oid\": \"6763f1a2b4c8d9e0f1a2b301\" },\n  \"organizationId\": { \"$oid\": \"6763f1a2b4c8d9e0f1a2b401\" },\n  \"productId\": { \"$oid\": \"6763f1a2b4c8d9e0f1a2d001\" },\n  \"motionKey\": \"crm_new_business\",\n  \"leadId\": { \"$oid\": \"6763f1a2b4c8d9e0f1a2ba01\" },\n  \"resolution\": \"attached\",\n  \"archived\": false\n}"
+      "code": "{\n  \"_id\": { \"$oid\": \"6763f1a2b4c8d9e0f1a2b901\" },\n  \"key\": \"inq202612180007\",\n  \"receivedAt\": { \"$date\": \"2026-12-18T14:02:11Z\" },\n  \"sourceId\": { \"$oid\": \"6763f1a2b4c8d9e0f1a2c301\" },\n  \"channel\": \"form\",\n  \"externalEventId\": \"form9f2c71\",\n  \"submittedEmail\": \"jordan.lee@acme.example\",\n  \"personId\": { \"$oid\": \"6763f1a2b4c8d9e0f1a2b301\" },\n  \"organizationId\": { \"$oid\": \"6763f1a2b4c8d9e0f1a2b401\" },\n  \"productId\": { \"$oid\": \"6763f1a2b4c8d9e0f1a2d001\" },\n  \"motionKey\": \"crmNewBusiness\",\n  \"leadId\": { \"$oid\": \"6763f1a2b4c8d9e0f1a2ba01\" },\n  \"resolution\": \"attached\",\n  \"archived\": false\n}"
     },
     {
       "toc": false,
@@ -1727,7 +1727,7 @@
       "type": "code",
       "filename": "leads (example record)",
       "language": "json",
-      "code": "{\n  \"_id\": { \"$oid\": \"6763f1a2b4c8d9e0f1a2ba01\" },\n  \"key\": \"lead_jordan_lee_crm_new_business_2026_12\",\n  \"personId\": { \"$oid\": \"6763f1a2b4c8d9e0f1a2b301\" },\n  \"organizationId\": { \"$oid\": \"6763f1a2b4c8d9e0f1a2b401\" },\n  \"productId\": { \"$oid\": \"6763f1a2b4c8d9e0f1a2d001\" },\n  \"motionKey\": \"crm_new_business\",\n  \"status\": { \"$oid\": \"6763f1a2b4c8d9e0f1a2c302\" },\n  \"source\": { \"$oid\": \"6763f1a2b4c8d9e0f1a2c301\" },\n  \"owner\": { \"$oid\": \"6763f1a2b4c8d9e0f1a2b3a1\" },\n  \"score\": 62,\n  \"openedAt\": { \"$date\": \"2026-12-10T08:00:00Z\" },\n  \"closedAt\": null,\n  \"qualifiedOpportunityId\": null,\n  \"inquiryCount\": 3\n}"
+      "code": "{\n  \"_id\": { \"$oid\": \"6763f1a2b4c8d9e0f1a2ba01\" },\n  \"key\": \"leadJordanLeeCrmNewBusiness202612\",\n  \"personId\": { \"$oid\": \"6763f1a2b4c8d9e0f1a2b301\" },\n  \"organizationId\": { \"$oid\": \"6763f1a2b4c8d9e0f1a2b401\" },\n  \"productId\": { \"$oid\": \"6763f1a2b4c8d9e0f1a2d001\" },\n  \"motionKey\": \"crmNewBusiness\",\n  \"status\": { \"$oid\": \"6763f1a2b4c8d9e0f1a2c302\" },\n  \"source\": { \"$oid\": \"6763f1a2b4c8d9e0f1a2c301\" },\n  \"owner\": { \"$oid\": \"6763f1a2b4c8d9e0f1a2b3a1\" },\n  \"score\": 62,\n  \"openedAt\": { \"$date\": \"2026-12-10T08:00:00Z\" },\n  \"closedAt\": null,\n  \"qualifiedOpportunityId\": null,\n  \"inquiryCount\": 3\n}"
     },
     {
       "toc": false,
@@ -1833,7 +1833,7 @@
           "`entryPath`",
           "`string`",
           "",
-          "lead, direct or self_service"
+          "lead, direct or selfService"
         ],
         [
           "`createdByUserId`",
@@ -1867,7 +1867,7 @@
       "type": "code",
       "filename": "opportunities (example record)",
       "language": "json",
-      "code": "{\n  \"_id\": { \"$oid\": \"6763f1a2b4c8d9e0f1a2bb01\" },\n  \"key\": \"acme_crm_2027\",\n  \"name\": \"Acme CRM 2027\",\n  \"buyerOrganizationId\": { \"$oid\": \"6763f1a2b4c8d9e0f1a2b401\" },\n  \"buyerPersonId\": null,\n  \"originLeadId\": { \"$oid\": \"6763f1a2b4c8d9e0f1a2ba01\" },\n  \"contributingLeadIds\": [],\n  \"pipeline\": { \"$oid\": \"6763f1a2b4c8d9e0f1a2c401\" },\n  \"stage\": { \"$oid\": \"6763f1a2b4c8d9e0f1a2c402\" },\n  \"owner\": { \"$oid\": \"6763f1a2b4c8d9e0f1a2b3a1\" },\n  \"amount\": 25000,\n  \"currency\": \"USD\",\n  \"closeDate\": { \"$date\": \"2027-02-28T00:00:00Z\" },\n  \"entryPath\": \"lead\"\n}"
+      "code": "{\n  \"_id\": { \"$oid\": \"6763f1a2b4c8d9e0f1a2bb01\" },\n  \"key\": \"acmeCrm2027\",\n  \"name\": \"Acme CRM 2027\",\n  \"buyerOrganizationId\": { \"$oid\": \"6763f1a2b4c8d9e0f1a2b401\" },\n  \"buyerPersonId\": null,\n  \"originLeadId\": { \"$oid\": \"6763f1a2b4c8d9e0f1a2ba01\" },\n  \"contributingLeadIds\": [],\n  \"pipeline\": { \"$oid\": \"6763f1a2b4c8d9e0f1a2c401\" },\n  \"stage\": { \"$oid\": \"6763f1a2b4c8d9e0f1a2c402\" },\n  \"owner\": { \"$oid\": \"6763f1a2b4c8d9e0f1a2b3a1\" },\n  \"amount\": 25000,\n  \"currency\": \"USD\",\n  \"closeDate\": { \"$date\": \"2027-02-28T00:00:00Z\" },\n  \"entryPath\": \"lead\"\n}"
     },
     {
       "toc": false,
@@ -1989,7 +1989,7 @@
       "type": "code",
       "filename": "dealParticipants (example record)",
       "language": "json",
-      "code": "{\n  \"_id\": { \"$oid\": \"6763f1a2b4c8d9e0f1a2bc01\" },\n  \"key\": \"acme_crm_2027_jordan_lee\",\n  \"opportunityId\": { \"$oid\": \"6763f1a2b4c8d9e0f1a2bb01\" },\n  \"personId\": { \"$oid\": \"6763f1a2b4c8d9e0f1a2b301\" },\n  \"roleId\": { \"$oid\": \"6763f1a2b4c8d9e0f1a2c201\" },\n  \"isPrimary\": true,\n  \"affiliationId\": { \"$oid\": \"6763f1a2b4c8d9e0f1a2b601\" },\n  \"snapshotOrganizationId\": { \"$oid\": \"6763f1a2b4c8d9e0f1a2b401\" },\n  \"snapshotTitle\": \"CFO\",\n  \"representedOrganizationId\": { \"$oid\": \"6763f1a2b4c8d9e0f1a2b401\" },\n  \"active\": true\n}"
+      "code": "{\n  \"_id\": { \"$oid\": \"6763f1a2b4c8d9e0f1a2bc01\" },\n  \"key\": \"acmeCrm2027JordanLee\",\n  \"opportunityId\": { \"$oid\": \"6763f1a2b4c8d9e0f1a2bb01\" },\n  \"personId\": { \"$oid\": \"6763f1a2b4c8d9e0f1a2b301\" },\n  \"roleId\": { \"$oid\": \"6763f1a2b4c8d9e0f1a2c201\" },\n  \"isPrimary\": true,\n  \"affiliationId\": { \"$oid\": \"6763f1a2b4c8d9e0f1a2b601\" },\n  \"snapshotOrganizationId\": { \"$oid\": \"6763f1a2b4c8d9e0f1a2b401\" },\n  \"snapshotTitle\": \"CFO\",\n  \"representedOrganizationId\": { \"$oid\": \"6763f1a2b4c8d9e0f1a2b401\" },\n  \"active\": true\n}"
     },
     {
       "toc": false,
@@ -2087,7 +2087,7 @@
       "type": "code",
       "filename": "stageTransitions (example record)",
       "language": "json",
-      "code": "{\n  \"_id\": { \"$oid\": \"6763f1a2b4c8d9e0f1a2bd01\" },\n  \"key\": \"st_acme_crm_2027_0003\",\n  \"subjectType\": \"opportunity\",\n  \"subjectId\": { \"$oid\": \"6763f1a2b4c8d9e0f1a2bb01\" },\n  \"pipelineId\": { \"$oid\": \"6763f1a2b4c8d9e0f1a2c401\" },\n  \"fromStageId\": { \"$oid\": \"6763f1a2b4c8d9e0f1a2c402\" },\n  \"toStageId\": { \"$oid\": \"6763f1a2b4c8d9e0f1a2c403\" },\n  \"actorUserId\": { \"$oid\": \"6763f1a2b4c8d9e0f1a2b3a1\" },\n  \"reason\": \"Proposal sent\",\n  \"effectiveAt\": { \"$date\": \"2026-12-17T00:00:00Z\" },\n  \"recordedAt\": { \"$date\": \"2026-12-18T09:15:00Z\" }\n}"
+      "code": "{\n  \"_id\": { \"$oid\": \"6763f1a2b4c8d9e0f1a2bd01\" },\n  \"key\": \"stAcmeCrm20270003\",\n  \"subjectType\": \"opportunity\",\n  \"subjectId\": { \"$oid\": \"6763f1a2b4c8d9e0f1a2bb01\" },\n  \"pipelineId\": { \"$oid\": \"6763f1a2b4c8d9e0f1a2c401\" },\n  \"fromStageId\": { \"$oid\": \"6763f1a2b4c8d9e0f1a2c402\" },\n  \"toStageId\": { \"$oid\": \"6763f1a2b4c8d9e0f1a2c403\" },\n  \"actorUserId\": { \"$oid\": \"6763f1a2b4c8d9e0f1a2b3a1\" },\n  \"reason\": \"Proposal sent\",\n  \"effectiveAt\": { \"$date\": \"2026-12-17T00:00:00Z\" },\n  \"recordedAt\": { \"$date\": \"2026-12-18T09:15:00Z\" }\n}"
     },
     {
       "toc": false,
@@ -2191,7 +2191,7 @@
       "type": "code",
       "filename": "sourceIdMappings (example record)",
       "language": "json",
-      "code": "{\n  \"_id\": { \"$oid\": \"6763f1a2b4c8d9e0f1a2be01\" },\n  \"key\": \"hubspot_people_7\",\n  \"integrationId\": { \"$oid\": \"6763f1a2b4c8d9e0f1a2e001\" },\n  \"objectType\": \"people\",\n  \"externalId\": \"7\",\n  \"recordId\": { \"$oid\": \"6763f1a2b4c8d9e0f1a2b301\" },\n  \"active\": true,\n  \"lastSeenAt\": { \"$date\": \"2026-12-18T02:00:00Z\" }\n}"
+      "code": "{\n  \"_id\": { \"$oid\": \"6763f1a2b4c8d9e0f1a2be01\" },\n  \"key\": \"hubspotPeople7\",\n  \"integrationId\": { \"$oid\": \"6763f1a2b4c8d9e0f1a2e001\" },\n  \"objectType\": \"people\",\n  \"externalId\": \"7\",\n  \"recordId\": { \"$oid\": \"6763f1a2b4c8d9e0f1a2b301\" },\n  \"active\": true,\n  \"lastSeenAt\": { \"$date\": \"2026-12-18T02:00:00Z\" }\n}"
     },
     {
       "toc": false,
@@ -2307,7 +2307,7 @@
       "type": "code",
       "filename": "mergeRecords (example record)",
       "language": "json",
-      "code": "{\n  \"_id\": { \"$oid\": \"6763f1a2b4c8d9e0f1a2bf01\" },\n  \"key\": \"merge_people_2026_12_18_01\",\n  \"objectType\": \"people\",\n  \"survivorId\": { \"$oid\": \"6763f1a2b4c8d9e0f1a2b301\" },\n  \"mergedId\": { \"$oid\": \"6763f1a2b4c8d9e0f1a2b304\" },\n  \"status\": \"applied\",\n  \"matchRule\": \"source_id_mapping\",\n  \"movedReferences\": { \"dealParticipants\": [\"6763f1a2b4c8d9e0f1a2bc02\"], \"contactPoints\": [\"6763f1a2b4c8d9e0f1a2b502\"] },\n  \"mergedByUserId\": { \"$oid\": \"6763f1a2b4c8d9e0f1a2b3a9\" },\n  \"undoneByUserId\": null,\n  \"effectiveAt\": { \"$date\": \"2026-12-18T16:00:00Z\" },\n  \"recordedAt\": { \"$date\": \"2026-12-18T16:00:00Z\" }\n}"
+      "code": "{\n  \"_id\": { \"$oid\": \"6763f1a2b4c8d9e0f1a2bf01\" },\n  \"key\": \"mergePeople2026121801\",\n  \"objectType\": \"people\",\n  \"survivorId\": { \"$oid\": \"6763f1a2b4c8d9e0f1a2b301\" },\n  \"mergedId\": { \"$oid\": \"6763f1a2b4c8d9e0f1a2b304\" },\n  \"status\": \"applied\",\n  \"matchRule\": \"sourceIdMapping\",\n  \"movedReferences\": { \"dealParticipants\": [\"6763f1a2b4c8d9e0f1a2bc02\"], \"contactPoints\": [\"6763f1a2b4c8d9e0f1a2b502\"] },\n  \"mergedByUserId\": { \"$oid\": \"6763f1a2b4c8d9e0f1a2b3a9\" },\n  \"undoneByUserId\": null,\n  \"effectiveAt\": { \"$date\": \"2026-12-18T16:00:00Z\" },\n  \"recordedAt\": { \"$date\": \"2026-12-18T16:00:00Z\" }\n}"
     },
     {
       "toc": false,
@@ -2375,7 +2375,7 @@
       "type": "code",
       "filename": "organizationTypes (seed records)",
       "language": "json",
-      "code": "[\n  { \"_id\": { \"$oid\": \"6763f1a2b4c8d9e0f1a2c001\" }, \"key\": \"company\", \"name\": \"Company\", \"systemSeeded\": true, \"sortOrder\": 1 },\n  { \"_id\": { \"$oid\": \"6763f1a2b4c8d9e0f1a2c002\" }, \"key\": \"church\", \"name\": \"Church\", \"systemSeeded\": true, \"sortOrder\": 2 },\n  { \"_id\": { \"$oid\": \"6763f1a2b4c8d9e0f1a2c003\" }, \"key\": \"school\", \"name\": \"School\", \"systemSeeded\": true, \"sortOrder\": 3 },\n  { \"_id\": { \"$oid\": \"6763f1a2b4c8d9e0f1a2c004\" }, \"key\": \"school_district\", \"name\": \"School district\", \"systemSeeded\": true, \"sortOrder\": 4 },\n  { \"_id\": { \"$oid\": \"6763f1a2b4c8d9e0f1a2c005\" }, \"key\": \"government_agency\", \"name\": \"Government agency\", \"systemSeeded\": true, \"sortOrder\": 5 },\n  { \"_id\": { \"$oid\": \"6763f1a2b4c8d9e0f1a2c006\" }, \"key\": \"nonprofit\", \"name\": \"Nonprofit\", \"systemSeeded\": true, \"sortOrder\": 6 }\n]"
+      "code": "[\n  { \"_id\": { \"$oid\": \"6763f1a2b4c8d9e0f1a2c001\" }, \"key\": \"company\", \"name\": \"Company\", \"systemSeeded\": true, \"sortOrder\": 1 },\n  { \"_id\": { \"$oid\": \"6763f1a2b4c8d9e0f1a2c002\" }, \"key\": \"church\", \"name\": \"Church\", \"systemSeeded\": true, \"sortOrder\": 2 },\n  { \"_id\": { \"$oid\": \"6763f1a2b4c8d9e0f1a2c003\" }, \"key\": \"school\", \"name\": \"School\", \"systemSeeded\": true, \"sortOrder\": 3 },\n  { \"_id\": { \"$oid\": \"6763f1a2b4c8d9e0f1a2c004\" }, \"key\": \"schoolDistrict\", \"name\": \"School district\", \"systemSeeded\": true, \"sortOrder\": 4 },\n  { \"_id\": { \"$oid\": \"6763f1a2b4c8d9e0f1a2c005\" }, \"key\": \"governmentAgency\", \"name\": \"Government agency\", \"systemSeeded\": true, \"sortOrder\": 5 },\n  { \"_id\": { \"$oid\": \"6763f1a2b4c8d9e0f1a2c006\" }, \"key\": \"nonprofit\", \"name\": \"Nonprofit\", \"systemSeeded\": true, \"sortOrder\": 6 }\n]"
     },
     {
       "toc": false,
@@ -2409,7 +2409,7 @@
           "`key`",
           "`string`",
           "",
-          "Unique slug, e.g. decision_maker"
+          "Unique slug, e.g. decisionMaker"
         ],
         [
           "`name`",
@@ -2443,7 +2443,7 @@
       "type": "code",
       "filename": "dealParticipantRoles (seed records)",
       "language": "json",
-      "code": "[\n  { \"_id\": { \"$oid\": \"6763f1a2b4c8d9e0f1a2c201\" }, \"key\": \"decision_maker\", \"name\": \"Decision maker\", \"systemSeeded\": true, \"sortOrder\": 1 },\n  { \"_id\": { \"$oid\": \"6763f1a2b4c8d9e0f1a2c202\" }, \"key\": \"approver\", \"name\": \"Approver\", \"systemSeeded\": true, \"sortOrder\": 2 },\n  { \"_id\": { \"$oid\": \"6763f1a2b4c8d9e0f1a2c203\" }, \"key\": \"evaluator\", \"name\": \"Evaluator\", \"systemSeeded\": true, \"sortOrder\": 3 },\n  { \"_id\": { \"$oid\": \"6763f1a2b4c8d9e0f1a2c204\" }, \"key\": \"champion\", \"name\": \"Champion\", \"systemSeeded\": true, \"sortOrder\": 4 },\n  { \"_id\": { \"$oid\": \"6763f1a2b4c8d9e0f1a2c205\" }, \"key\": \"influencer\", \"name\": \"Influencer\", \"systemSeeded\": true, \"sortOrder\": 5 },\n  { \"_id\": { \"$oid\": \"6763f1a2b4c8d9e0f1a2c206\" }, \"key\": \"billing_contact\", \"name\": \"Billing contact\", \"systemSeeded\": true, \"sortOrder\": 6 }\n]"
+      "code": "[\n  { \"_id\": { \"$oid\": \"6763f1a2b4c8d9e0f1a2c201\" }, \"key\": \"decisionMaker\", \"name\": \"Decision maker\", \"systemSeeded\": true, \"sortOrder\": 1 },\n  { \"_id\": { \"$oid\": \"6763f1a2b4c8d9e0f1a2c202\" }, \"key\": \"approver\", \"name\": \"Approver\", \"systemSeeded\": true, \"sortOrder\": 2 },\n  { \"_id\": { \"$oid\": \"6763f1a2b4c8d9e0f1a2c203\" }, \"key\": \"evaluator\", \"name\": \"Evaluator\", \"systemSeeded\": true, \"sortOrder\": 3 },\n  { \"_id\": { \"$oid\": \"6763f1a2b4c8d9e0f1a2c204\" }, \"key\": \"champion\", \"name\": \"Champion\", \"systemSeeded\": true, \"sortOrder\": 4 },\n  { \"_id\": { \"$oid\": \"6763f1a2b4c8d9e0f1a2c205\" }, \"key\": \"influencer\", \"name\": \"Influencer\", \"systemSeeded\": true, \"sortOrder\": 5 },\n  { \"_id\": { \"$oid\": \"6763f1a2b4c8d9e0f1a2c206\" }, \"key\": \"billingContact\", \"name\": \"Billing contact\", \"systemSeeded\": true, \"sortOrder\": 6 }\n]"
     },
     {
       "toc": false,
@@ -2585,7 +2585,7 @@
       "type": "code",
       "filename": "leadSources (seed records)",
       "language": "json",
-      "code": "[\n  { \"_id\": { \"$oid\": \"6763f1a2b4c8d9e0f1a2c301\" }, \"key\": \"website_form\", \"name\": \"Website form\", \"sortOrder\": 1 },\n  { \"_id\": { \"$oid\": \"6763f1a2b4c8d9e0f1a2c306\" }, \"key\": \"referral\", \"name\": \"Referral\", \"sortOrder\": 2 },\n  { \"_id\": { \"$oid\": \"6763f1a2b4c8d9e0f1a2c307\" }, \"key\": \"import\", \"name\": \"Import\", \"sortOrder\": 3 }\n]"
+      "code": "[\n  { \"_id\": { \"$oid\": \"6763f1a2b4c8d9e0f1a2c301\" }, \"key\": \"websiteForm\", \"name\": \"Website form\", \"sortOrder\": 1 },\n  { \"_id\": { \"$oid\": \"6763f1a2b4c8d9e0f1a2c306\" }, \"key\": \"referral\", \"name\": \"Referral\", \"sortOrder\": 2 },\n  { \"_id\": { \"$oid\": \"6763f1a2b4c8d9e0f1a2c307\" }, \"key\": \"import\", \"name\": \"Import\", \"sortOrder\": 3 }\n]"
     },
     {
       "toc": false,
@@ -2619,7 +2619,7 @@
           "`key`",
           "`string`",
           "",
-          "Unique slug, e.g. closed_won"
+          "Unique slug, e.g. closedWon"
         ],
         [
           "`name`",
@@ -2659,7 +2659,7 @@
       "type": "code",
       "filename": "opportunityStages (seed records)",
       "language": "json",
-      "code": "[\n  { \"_id\": { \"$oid\": \"6763f1a2b4c8d9e0f1a2c402\" }, \"key\": \"discovery\", \"name\": \"Discovery\", \"pipeline\": { \"$oid\": \"6763f1a2b4c8d9e0f1a2c401\" }, \"stageOutcome\": \"open\", \"probability\": 20, \"sortOrder\": 1 },\n  { \"_id\": { \"$oid\": \"6763f1a2b4c8d9e0f1a2c403\" }, \"key\": \"proposal\", \"name\": \"Proposal\", \"pipeline\": { \"$oid\": \"6763f1a2b4c8d9e0f1a2c401\" }, \"stageOutcome\": \"open\", \"probability\": 50, \"sortOrder\": 2 },\n  { \"_id\": { \"$oid\": \"6763f1a2b4c8d9e0f1a2c404\" }, \"key\": \"closed_won\", \"name\": \"Closed won\", \"pipeline\": { \"$oid\": \"6763f1a2b4c8d9e0f1a2c401\" }, \"stageOutcome\": \"won\", \"probability\": 100, \"sortOrder\": 5 }\n]"
+      "code": "[\n  { \"_id\": { \"$oid\": \"6763f1a2b4c8d9e0f1a2c402\" }, \"key\": \"discovery\", \"name\": \"Discovery\", \"pipeline\": { \"$oid\": \"6763f1a2b4c8d9e0f1a2c401\" }, \"stageOutcome\": \"open\", \"probability\": 20, \"sortOrder\": 1 },\n  { \"_id\": { \"$oid\": \"6763f1a2b4c8d9e0f1a2c403\" }, \"key\": \"proposal\", \"name\": \"Proposal\", \"pipeline\": { \"$oid\": \"6763f1a2b4c8d9e0f1a2c401\" }, \"stageOutcome\": \"open\", \"probability\": 50, \"sortOrder\": 2 },\n  { \"_id\": { \"$oid\": \"6763f1a2b4c8d9e0f1a2c404\" }, \"key\": \"closedWon\", \"name\": \"Closed won\", \"pipeline\": { \"$oid\": \"6763f1a2b4c8d9e0f1a2c401\" }, \"stageOutcome\": \"won\", \"probability\": 100, \"sortOrder\": 5 }\n]"
     },
     {
       "type": "table",
@@ -2817,7 +2817,7 @@
         },
         {
           "title": "Bypass",
-          "detail": "Direct deals are created without a lead (`entryPath = direct`). Self-service checkout never creates a lead (`entryPath = self_service`)."
+          "detail": "Direct deals are created without a lead (`entryPath = direct`). Self-service checkout never creates a lead (`entryPath = selfService`)."
         }
       ]
     },
