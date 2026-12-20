@@ -2995,6 +2995,522 @@
         "Counts, search, exports and AI answers never reveal a record the viewer cannot read.",
         "Existing screens and reports return the same results during dual-read as before migration."
       ]
+    },
+    {
+      "type": "text",
+      "id": "parallel",
+      "eyebrow": "Parallelization",
+      "title": "Agent parallelization and dependency graph",
+      "text": "How multiple coding agents can build this model on thefuturebegins/enterprise `dev` at the same time, based on `dev` at `8b410e6f` read on Dec 21, 2026. Waves map onto the four rollout phases: Waves 0 and 1 are phase 1, Wave 3 is phase 2, Wave 4 is phase 3, and Wave 5 is phase 4.",
+      "paragraphs": [
+        "Work is split into six waves. Inside a wave, each workstream owns disjoint folders and migrations, so several agents can open PRs in parallel. Between waves, a blocking gate requires every workstream in the previous wave to be merged to `dev` through `ci-gate` and `ai-review`, with green local gates, before the next wave starts."
+      ]
+    },
+    {
+      "toc": false,
+      "nav": false,
+      "type": "diagram",
+      "direction": "horizontal",
+      "nodes": [
+        {
+          "id": "w0",
+          "label": "Wave 0 · W0 Contracts",
+          "detail": "Shared contracts, catalog seeds, permission matrix · 1 agent",
+          "kind": "accent"
+        },
+        {
+          "id": "g0",
+          "label": "Gate G0 · Contract lock",
+          "detail": "W0 merged; contracts frozen",
+          "kind": "decision"
+        },
+        {
+          "id": "w1a",
+          "label": "W1A · Directory schemas",
+          "detail": "people, contactPoints, organizations, organizationTypes"
+        },
+        {
+          "id": "w1b",
+          "label": "W1B · Relationship schemas",
+          "detail": "3 relationship collections, relationshipTypes"
+        },
+        {
+          "id": "w1c",
+          "label": "W1C · Sales and intake schemas",
+          "detail": "inquiries, leads, opportunities, dealParticipants, stageTransitions, 4 catalogs"
+        },
+        {
+          "id": "w1d",
+          "label": "W1D · Identity and merge schemas",
+          "detail": "sourceIdMappings, mergeRecords"
+        },
+        {
+          "id": "g1",
+          "label": "Gate G1 · Schemas merged",
+          "detail": "All 19 collections and seeds on dev; indexes verified",
+          "kind": "decision"
+        },
+        {
+          "id": "w2a",
+          "label": "W2A · Primary affiliation",
+          "detail": "Deterministic primary, projection rebuilds"
+        },
+        {
+          "id": "w2b",
+          "label": "W2B · Dedup and merge",
+          "detail": "Matching, reversible merge, undo"
+        },
+        {
+          "id": "w2c",
+          "label": "W2C · Inquiry to lead reuse",
+          "detail": "Intake, open-lead reuse, bypass paths"
+        },
+        {
+          "id": "w2d",
+          "label": "W2D · Participants and stages",
+          "detail": "Deal participants, snapshots, stageTransitions"
+        },
+        {
+          "id": "w2e",
+          "label": "W2E · Dual-endpoint authorization",
+          "detail": "Both-ends link checks, filtered counts and search"
+        },
+        {
+          "id": "g2",
+          "label": "Gate G2 · Services merged",
+          "detail": "Invariant tests green; registry wiring merged",
+          "kind": "decision"
+        },
+        {
+          "id": "w3a",
+          "label": "W3A · Directory backfill",
+          "detail": "contacts and accounts to people, contactPoints, organizations"
+        },
+        {
+          "id": "w3b",
+          "label": "W3B · Relationship backfill",
+          "detail": "Account links to affiliations; suppression and social IDs"
+        },
+        {
+          "id": "w3c",
+          "label": "W3C · Sales backfill",
+          "detail": "Leads to people, participants, stageTransitions start"
+        },
+        {
+          "id": "w3d",
+          "label": "W3D · Compatibility views",
+          "detail": "contacts and leads in old shapes; dual-read and dual-write"
+        },
+        {
+          "id": "g3",
+          "label": "Gate G3 · Dual-read parity",
+          "detail": "Backfills idempotent; old screens and reports unchanged",
+          "kind": "decision"
+        },
+        {
+          "id": "w4a",
+          "label": "W4A · Contacts UI",
+          "detail": "Contacts screens on people and contactPoints"
+        },
+        {
+          "id": "w4b",
+          "label": "W4B · Organizations UI",
+          "detail": "Organizations, affiliations, relationships"
+        },
+        {
+          "id": "w4c",
+          "label": "W4C · Leads and intake UI",
+          "detail": "Inquiries, Raw inbound, lead reuse"
+        },
+        {
+          "id": "w4d",
+          "label": "W4D · Deals UI",
+          "detail": "Deals, participants, stage history"
+        },
+        {
+          "id": "w4e",
+          "label": "W4E · Admin catalog UI",
+          "detail": "Catalog settings with permission locks"
+        },
+        {
+          "id": "g4",
+          "label": "Gate G4 · UI cutover done",
+          "detail": "All screens on the new model; acceptance dry run",
+          "kind": "decision"
+        },
+        {
+          "id": "w5",
+          "label": "Wave 5 · W5 Deprecation",
+          "detail": "Retire copy-promote, remove compatibility views, acceptance verification · 1 agent",
+          "kind": "terminal"
+        }
+      ],
+      "edges": [
+        {
+          "from": "w0",
+          "to": "g0"
+        },
+        {
+          "from": "g0",
+          "to": "w1a"
+        },
+        {
+          "from": "w1a",
+          "to": "g1"
+        },
+        {
+          "from": "g0",
+          "to": "w1b"
+        },
+        {
+          "from": "w1b",
+          "to": "g1"
+        },
+        {
+          "from": "g0",
+          "to": "w1c"
+        },
+        {
+          "from": "w1c",
+          "to": "g1"
+        },
+        {
+          "from": "g0",
+          "to": "w1d"
+        },
+        {
+          "from": "w1d",
+          "to": "g1"
+        },
+        {
+          "from": "g1",
+          "to": "w2a"
+        },
+        {
+          "from": "w2a",
+          "to": "g2"
+        },
+        {
+          "from": "g1",
+          "to": "w2b"
+        },
+        {
+          "from": "w2b",
+          "to": "g2"
+        },
+        {
+          "from": "g1",
+          "to": "w2c"
+        },
+        {
+          "from": "w2c",
+          "to": "g2"
+        },
+        {
+          "from": "g1",
+          "to": "w2d"
+        },
+        {
+          "from": "w2d",
+          "to": "g2"
+        },
+        {
+          "from": "g1",
+          "to": "w2e"
+        },
+        {
+          "from": "w2e",
+          "to": "g2"
+        },
+        {
+          "from": "g2",
+          "to": "w3a"
+        },
+        {
+          "from": "w3a",
+          "to": "g3"
+        },
+        {
+          "from": "g2",
+          "to": "w3b"
+        },
+        {
+          "from": "w3b",
+          "to": "g3"
+        },
+        {
+          "from": "g2",
+          "to": "w3c"
+        },
+        {
+          "from": "w3c",
+          "to": "g3"
+        },
+        {
+          "from": "g2",
+          "to": "w3d"
+        },
+        {
+          "from": "w3d",
+          "to": "g3"
+        },
+        {
+          "from": "g3",
+          "to": "w4a"
+        },
+        {
+          "from": "w4a",
+          "to": "g4"
+        },
+        {
+          "from": "g3",
+          "to": "w4b"
+        },
+        {
+          "from": "w4b",
+          "to": "g4"
+        },
+        {
+          "from": "g3",
+          "to": "w4c"
+        },
+        {
+          "from": "w4c",
+          "to": "g4"
+        },
+        {
+          "from": "g3",
+          "to": "w4d"
+        },
+        {
+          "from": "w4d",
+          "to": "g4"
+        },
+        {
+          "from": "g3",
+          "to": "w4e"
+        },
+        {
+          "from": "w4e",
+          "to": "g4"
+        },
+        {
+          "from": "g4",
+          "to": "w5"
+        }
+      ]
+    },
+    {
+      "toc": false,
+      "nav": false,
+      "type": "table",
+      "id": "parallelBreakdown",
+      "title": "Wave and workstream breakdown",
+      "columns": [
+        "Wave",
+        "Workstream and outcome",
+        "Depends on",
+        "Disjoint file and module ownership",
+        "Parallelism"
+      ],
+      "rows": [
+        [
+          "0 · Contracts",
+          "**W0** · Shared contracts and catalog foundations: collection names, field contracts, link types, permission matrix, catalog seed lists and index definitions locked as typed interfaces",
+          "Approved proposal",
+          "`modules/shared/crmPeopleContracts/` (new); catalog seed lists in the same folder",
+          "1 agent (serialized)"
+        ],
+        [
+          "1 · Schemas",
+          "**W1A** · Directory schemas and seeds: people, contactPoints, organizations, organizationTypes, projection fields and contact point indexes",
+          "G0",
+          "`modules/db/migration/` Model and Seed migrations for the 4 directory collections; `modules/modules/features/sales/features/directory/`",
+          "4 agents (W1A to W1D)"
+        ],
+        [
+          "1 · Schemas",
+          "**W1B** · Relationship schemas and seeds: personOrganizationAffiliations, organizationRelationships, personRelationships, relationshipTypes",
+          "G0",
+          "Own Model and Seed migrations; `modules/modules/features/sales/features/relationships/`",
+          "4 agents (W1A to W1D)"
+        ],
+        [
+          "1 · Schemas",
+          "**W1C** · Sales and intake schemas and seeds: inquiries, leads, opportunities, dealParticipants, stageTransitions, leadStatuses, leadSources, opportunityStages, dealParticipantRoles",
+          "G0",
+          "Own Model and Seed migrations; `modules/modules/features/sales/features/intake/` and `opportunities/`",
+          "4 agents (W1A to W1D)"
+        ],
+        [
+          "1 · Schemas",
+          "**W1D** · Identity and merge schemas: sourceIdMappings, mergeRecords, unique source mapping index",
+          "G0",
+          "Own Model migrations; `modules/modules/features/sales/features/identityMerge/`",
+          "4 agents (W1A to W1D)"
+        ],
+        [
+          "2 · Services",
+          "**W2A** · Primary affiliation and read projections: deterministic current primary, rebuild of primaryEmail, primaryPhone, primaryOrgId, primaryTitle",
+          "G1",
+          "`directory/services/primaryAffiliation*`",
+          "5 agents (W2A to W2E)"
+        ],
+        [
+          "2 · Services",
+          "**W2B** · Dedup, matching and reversible merge: match signals, review queue, survivorship, merge and undo through mergeRecords",
+          "G1",
+          "`identityMerge/services/`",
+          "5 agents (W2A to W2E)"
+        ],
+        [
+          "2 · Services",
+          "**W2C** · Inquiry to lead reuse and intake: idempotent inquiry log, identity resolution, open-lead reuse, direct and self-service bypass",
+          "G1",
+          "`intake/services/`",
+          "5 agents (W2A to W2E)"
+        ],
+        [
+          "2 · Services",
+          "**W2D** · Deal participants and stage history: roles, primary participant, affiliation snapshot, append-only stageTransitions",
+          "G1",
+          "`opportunities/services/dealParticipants*` and `stageTransitions*`",
+          "5 agents (W2A to W2E)"
+        ],
+        [
+          "2 · Services",
+          "**W2E** · Dual-endpoint authorization: link checks on both ends, hidden links, filtered counts, search, exports and AI reads",
+          "G1",
+          "`modules/modules/system/permissions/features/authorization/` plus crmPeopleContracts policy hooks",
+          "5 agents (W2A to W2E)"
+        ],
+        [
+          "3 · Backfill",
+          "**W3A** · Directory backfill and dual-write: contacts and accounts to people, contactPoints and organizations, keeping existing `_id` values",
+          "G2",
+          "Own Patch migrations; `directory/` backfill jobs",
+          "4 agents (W3A to W3D)"
+        ],
+        [
+          "3 · Backfill",
+          "**W3B** · Relationship backfill: contact account link and title to affiliations, contactSuppression to contact point suppression, socialContactIdentities to sourceIdMappings",
+          "G2",
+          "Own Patch migrations; `relationships/` backfill jobs",
+          "4 agents (W3A to W3D)"
+        ],
+        [
+          "3 · Backfill",
+          "**W3C** · Sales backfill: leads to people and personId, opportunity contacts to dealParticipants, stage history start, salesActivities repointed",
+          "G2",
+          "Own Patch migrations; `intake/` and `opportunities/` backfill jobs",
+          "4 agents (W3A to W3D)"
+        ],
+        [
+          "3 · Backfill",
+          "**W3D** · Compatibility views and dual-write: contacts and leads exposed in old shapes; dual-read parity checks",
+          "G2",
+          "`modules/server/` routes for compatibility views; parity test fixtures",
+          "4 agents (W3A to W3D)"
+        ],
+        [
+          "4 · UI cutover",
+          "**W4A** · Contacts and directory UI: Contacts screens, contact points, consent display, Unaffiliated and Customers views",
+          "G3",
+          "`ui/src/components/contact/`",
+          "5 agents (W4A to W4E)"
+        ],
+        [
+          "4 · UI cutover",
+          "**W4B** · Organizations and relationships UI: organization records, affiliations, org-to-org and person-to-person links",
+          "G3",
+          "`ui/src/components/account/` (new) and relationship panels",
+          "5 agents (W4A to W4E)"
+        ],
+        [
+          "4 · UI cutover",
+          "**W4C** · Leads and intake UI: inquiries, Raw inbound view, lead qualification linked to people",
+          "G3",
+          "`ui/src/components/lead/`",
+          "5 agents (W4A to W4E)"
+        ],
+        [
+          "4 · UI cutover",
+          "**W4D** · Deals and participants UI: participants, roles, primary flag, stage history",
+          "G3",
+          "`ui/src/components/opportunity/`",
+          "5 agents (W4A to W4E)"
+        ],
+        [
+          "4 · UI cutover",
+          "**W4E** · Admin catalog settings UI: leadStatuses, leadSources and opportunityStages editable; read-only catalogs shown locked",
+          "G3",
+          "Admin settings screens for the six catalogs",
+          "5 agents (W4A to W4E)"
+        ],
+        [
+          "5 · Deprecation",
+          "**W5** · Deprecation and acceptance verification: retire promote and convert copying, remove compatibility views after consumers move, drop duplicated lead identity fields, run all acceptance criteria",
+          "G4",
+          "`personLifecycle/services/person-lifecycle-operations.ts`, `ui/src/components/lead/lead-promote-manager.jsx`, `ui/src/components/contact/contact-convert-to-lead-manager.jsx`, compatibility view routes",
+          "1 agent (serialized)"
+        ]
+      ]
+    },
+    {
+      "toc": false,
+      "nav": false,
+      "type": "table",
+      "id": "criticalPath",
+      "title": "Critical path and concurrency",
+      "columns": [
+        "Item",
+        "Detail"
+      ],
+      "rows": [
+        [
+          "**Critical path**",
+          "W0 → G0 → W1C (largest schema set: 9 collections) → G1 → W2E (authorization touches every service) → G2 → W3D (compatibility views and parity) → G3 → W4C (leads and intake UI) → G4 → W5"
+        ],
+        [
+          "**Peak concurrent agents**",
+          "5 agents in Wave 2 and Wave 4; 4 agents in Wave 1 and Wave 3; 1 agent in Wave 0 and Wave 5"
+        ],
+        [
+          "Serialized: Wave 0 contract lock",
+          "Every later workstream imports the Wave 0 contracts, so W0 merges alone before any Wave 1 PR starts"
+        ],
+        [
+          "Serialized: shared barrel and registry wiring",
+          "Export and registration files (feature index files, model registry, route registration) are edited by one integrator PR at the end of each wave, not by parallel agents"
+        ],
+        [
+          "Serialized: migration reversion ordering",
+          "Migrations are versioned by timestamp; after each merge to `dev`, branch migrations are re-versioned with `npm run migration:reversion` so they sort after `dev`, one merge at a time"
+        ],
+        [
+          "Serialized: Wave 5 final cutover",
+          "Copy-promote retirement and compatibility view removal happen only after every consumer has moved, in one ordered change"
+        ]
+      ]
+    },
+    {
+      "toc": false,
+      "nav": false,
+      "type": "list",
+      "id": "mergeRules",
+      "title": "Conflict avoidance and merge coordination",
+      "style": "bullet",
+      "items": [
+        "**Disjoint ownership:** each workstream edits only its own collection, service and UI folders from the table; shared files are changed only by the wave integrator PR.",
+        "**Contract first:** interfaces, collection names, keys and permission rules are locked in Wave 0. A contract change needs a new W0 revision merged before dependent PRs update.",
+        "**Additive-only migrations:** migrations only add collections, fields, indexes and seeds; no destructive drops before Wave 5. Each migration is idempotent and follows the repo naming convention in `modules/RULES.md`.",
+        "**Migration ordering:** after every merge to `dev`, run `npm run migration:reversion` (preview with the dry-run flag) so branch migrations sort after `dev`.",
+        "**PR size:** keep each PR under about 100k changed characters, excluding generated files listed in `scripts/ci/generated-paths.mjs`; split a workstream into several PRs rather than stacking more than 2 or 3 deep.",
+        "**Merge path:** plain merges to `dev` only after `ci-gate` and `ai-review` pass; locally, changed-line coverage at least 80%, and the ESLint and tsc ratchets must not regress.",
+        "**Stage IDs:** `opportunityStatuses` becomes `opportunityStages` in the target model with every `_id` and pipeline link preserved; no workstream renames or recreates stage records.",
+        "**Existing IDs:** contacts, leads, accounts and opportunities keep their `_id` values through backfill; backfill migrations are safe to rerun.",
+        "**Strict camelCase:** collection names, keys, slugs, enum values and workstream IDs use camelCase; MongoDB `_id` is the only underscore."
+      ]
     }
   ]
 }
